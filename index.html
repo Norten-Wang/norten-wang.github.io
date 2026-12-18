@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <title lang="en">Adrian Wang · About Me</title>
+  <style>
+    :root{--ink:#153440;--text:#30454b;--muted:#586c70;--link:#006558;--rule:#d2dcd8;--paper:#faf9f5;--serif:Georgia,"Times New Roman",serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--text);font:16px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .page{max-width:1030px;margin:clamp(32px,8vh,98px) auto 0;padding:0 48px}
+    .layout{display:grid;grid-template-columns:26% minmax(0,1fr);gap:8%;padding:52px 0 64px;min-height:538px;border-top:3px solid var(--ink)}
+    .portrait{max-width:188px;margin-bottom:24px}
+    .portrait img,.portrait svg{display:block;width:100%;height:auto;border-radius:3px}
+    .portrait img+svg{display:none}
+    h1,h2,h3,p{margin:0}
+    h1,h2{font:400 28px/1.24 var(--serif);color:var(--ink);letter-spacing:-.025em}
+    h1{font-size:clamp(31px,3.95vw,42px);letter-spacing:-.04em}
+    h2+p, p+p{margin-top:16px}
+    p{text-wrap:pretty}
+    .sub{font:italic 17px/1.6 var(--serif);color:var(--muted);margin:4px 0 12px}
+    a,summary{color:var(--link);cursor:pointer;text-underline-offset:.25em;text-decoration:none}
+    a:hover,summary:hover{text-decoration:underline}
+    a:focus-visible,summary:focus-visible{outline:2px solid #b67332;outline-offset:4px}
+    .email{display:inline-flex;align-items:center;gap:7px;font:16px/1.6 var(--serif);max-width:100%;overflow-wrap:anywhere}
+    .email svg{flex:none}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);margin-bottom:36px}
+    nav{display:flex;flex-wrap:wrap;gap:8px 36px}
+    nav a{font:19px/1.5 var(--serif);color:var(--muted);padding:0 0 13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+    nav a:hover,nav [aria-current]{color:var(--link);border-bottom-color:currentColor;text-decoration:none}
+    .language{display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;color:var(--muted);font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
+.language button{margin:0;padding:0 5px;min-width:35px;min-height:40px;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.language [aria-pressed=true]{color:var(--ink);font-weight:650}
+.language span{color:var(--muted);opacity:.6}
+.language button:hover{text-decoration:underline;text-underline-offset:4px}
+.language button:focus-visible{outline:2px solid #b67332;outline-offset:1px}
+@media(max-width:670px){.language button{min-height:44px}}
+
+    .toolbar .language{margin:-10px -5px 0 0}
+    html[lang="zh-CN"] .research-status{font:15px/1.65 "Microsoft YaHei",sans-serif}
+    html[lang=en] main{line-height:1.75}
+    html[lang=en] [data-page="home"]>p{text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
+    html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+    html[lang=en] .fields li{white-space:normal}
+    html[lang=en] .fields li+li:before{content:none}
+    .fields{margin-top:36px}
+    .fields ul{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+    .fields li{white-space:nowrap}
+    .fields li+li:before{content:'·';margin:0 1em;color:var(--muted)}
+    .signature{margin:38px 0 0;padding:0 0 0 19px;border-left:2px solid #a4bdb5}
+    .signature blockquote{margin:0;color:var(--ink);font:italic 20px/1.5 var(--serif);text-wrap:balance}
+    .signature figcaption{margin-top:8px;color:var(--muted);font:15px/1.5 var(--serif)}
+    .signature a{color:inherit}
+    .research-status{font:italic 19px/1.65 var(--serif);color:var(--muted)}
+    .entry{margin-top:25px}
+    .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 15px}
+    h3{font-size:19px;font-weight:600;color:var(--ink);line-height:1.6}
+    .entry .status a{white-space:nowrap}
+    .entry>p{font-size:15px;margin:13px 0 15px}
+    .entry .status, .dates{font-size:13px;color:var(--muted)}
+    .dates{font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:12px}
+    time{color:var(--ink);margin-left:8px}
+    details{margin-top:9px;font-size:13px}
+    summary{width:fit-content}
+    dl{display:grid;grid-template-columns:max-content auto;gap:3px 18px;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+    dd{margin:0}
+    .note{color:var(--muted);font-size:13px}
+    footer{border-top:1px solid var(--rule);padding:18px 0 28px;display:flex;gap:15px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+    footer span{font:15px var(--serif)}
+    footer a{color:inherit}
+    @media(max-width:880px){
+      .page{padding:0 5vw}
+      .layout{grid-template-columns:max(184px,28%) minmax(0,1fr);gap:6%}
+      nav{column-gap:16px}
+      nav a{font-size:17px}
+      .email{font-size:14px}
+      .sub{font-size:16px}
+      .portrait{max-width:160px}
+    }
+    @media(max-width:670px){
+      body{font-size:15px}
+      .page{margin:0 auto;padding:0 6vw}
+      .layout{display:block;min-height:auto;padding:30px 0 42px}
+      aside{display:flex;align-items:center;gap:5vw;margin-bottom:28px}
+      .portrait{width:min(27vw,122px);margin:0;flex:none}
+      .sub{font-size:15px;margin:2px 0 3px}
+      h1{font-size:31px}
+      h2{font-size:24px}
+      h3{font-size:17px}
+      .toolbar{margin-bottom:25px}
+      .toolbar .language{margin-top:0}
+      nav{gap:6px clamp(14px,4vw,28px)}
+      nav a{font-size:17px;min-height:44px;padding:7px 0}
+      .fields{margin-top:24px}
+      .fields ul{font-size:14px}
+      .fields li+li:before{margin:0 .6em}
+      .signature{margin-top:27px;padding-left:15px}
+      .signature blockquote{font-size:18px}
+      .entry{margin-top:18px}
+      summary, footer a{display:inline-block;padding:9px 0}
+      summary{display:list-item}
+      footer{padding-top:7px}
+    }
+    @media(max-width:430px){
+      nav{column-gap:clamp(9px,3vw,13px)}
+      nav a{font-size:clamp(15px,4vw,17px)}
+      html[lang=en] .fields ul{grid-template-columns:1fr;gap:2px}
+    }
+    @media(max-width:380px){
+      html[lang=en] [data-page="home"]>p{font-size:clamp(14px,4.35vw,15px)}
+      .toolbar .language [aria-pressed=true],.toolbar .language span{display:none}
+      .toolbar .language button{min-width:44px;text-decoration:underline;text-underline-offset:4px}
+      h1{font-size:clamp(25px,7.7vw,29px)}
+      .email{font-size:13px;gap:4px}
+      .fields li+li:before{margin:0 .38em}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="layout">
+    <aside aria-label="个人资料" data-label-en="Profile">
+          <div class="portrait">
+            
+            <svg viewBox="0 0 140 148" role="img" aria-label="姓名首字母山景头像" data-label-en="AW monogram over mountains">
+              <rect width="140" height="148" fill="#dce7e4"/>
+              <circle cx="108" cy="38" r="15" fill="#ce784c"/>
+              <path fill="#abc8c4" d="M0 74L16 70 25 65 33 63 36 61 51 54 61 58 75 67 95 53 99 53 117 45 140 53V148H0Z"/>
+              <path fill="#719f9d" d="M0 44L14 48 28 58 36 60 56 69 74 79 85 81 93 85 119 96 140 97V148H0Z"/>
+              <path fill="#487d80" d="M0 110L33 91 62 84 84 81 91 78 112 71 123 65 140 57V148H0Z"/>
+              <path fill="#25535b" d="M0 78L22 86 39 87 62 98 83 102 107 113 140 123V148H0Z"/>
+              <path fill="#123945" d="M0 128L18 123 34 116 51 117 74 106 82 100 100 93 115 88 126 81 140 79V148H0Z"/>
+              <g fill="none" stroke="#fcf4e2" opacity=".3" stroke-width=".6">
+                <path d="M0 116Q25 113 60 117T140 102M0 121Q21 115 60 122T140 106M0 126Q30 119 60 127T140 110M0 131Q35 124 60 132T140 114M0 136Q35 128 60 137T140 118M0 141Q35 132 60 142T140 122M0 146Q35 136 60 147T140 126"/>
+              </g>
+              <text x="13" y="42" fill="#163945" font-family="Georgia,serif" font-size="33" letter-spacing="-2">AW</text>
+            </svg>
+          </div>
+      <div>
+        <h1 lang="en">Adrian Wang</h1>
+        <div class="sub" lang="en">Quantitative Research</div>
+      </div>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <nav aria-label="主导航" data-label-en="Main navigation">
+          <a href="#home" lang="en" aria-current="page">Home</a>
+          <a href="#projects" lang="en">Projects</a>
+          <a href="#research" lang="en">Research &amp; Notes</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言" data-label-en="Language">
+  <button type="button" lang="zh-CN" data-lang="zh" aria-label="中文" aria-pressed="true">中文</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+</div>
+
+      </div>
+      <main aria-live="polite">
+        <section data-page="home">
+          <h2 lang="en">About Me</h2>
+          <p data-en="My research lies at the intersection of empirical asset pricing and financial econometrics. I study the low-dimensional factor structure of asset returns, with a particular interest in the statistical identification of latent factors, their economic interpretation, and the incremental pricing information they provide.">我的研究聚焦于实证资产定价与金融计量经济学的交叉领域。我尤其关注资产收益的低维因子结构，以及潜在因子的统计识别、经济含义与增量定价信息。</p>
+          <div class="fields"><h2 lang="en">Research Interests</h2><ul><li data-en="Asset Pricing">资产定价</li><li data-en="Financial Econometrics">金融计量</li><li data-en="Quantitative Investing">量化投资</li><li data-en="Portfolio Optimization">组合优化</li></ul></div>
+          <figure class="signature" lang="en">
+            <blockquote cite="https://www.berkshirehathaway.com/news/nov1626.pdf">“[Kindness] compounds, and at a better rate than anything Charlie and I ever bought.”</blockquote>
+            <figcaption>— <a href="https://www.berkshirehathaway.com/news/nov1626.pdf" target="_blank" rel="noopener noreferrer">Warren Buffett</a></figcaption>
+          </figure>
+        </section>
+        <section data-page="projects" hidden>
+          <h2 lang="en">Projects</h2>
+          <article class="entry">
+            <div class="head"><h3 lang="en">Sector Fundamentals &amp; Macro Monitor</h3><span class="status"><span data-en="Not yet available">暂未开放</span></span></div>
+            <p data-en="This dashboard tracks earnings and analyst forecast revisions across 31 Shenwan Level 1 industries in China’s A-share market, alongside macroeconomic indicators for China and the United States. Historical views show what information was available on each observation date.">跟踪申万 31 个一级行业的盈利表现与分析师预期修正，结合中美宏观指标，回看不同观察日可获得的信息。</p>
+            <div class="dates"><span data-en="Data updated">数据更新于</span> <time datetime="2026-12-18">2026-12-18</time></div>
+            <details>
+              <summary data-en="Data dates by section">各模块数据日期</summary>
+              <dl>
+                <dt data-en="Reporting period">财报期</dt><dd>2026Q3</dd>
+                <dt data-en="Analyst estimates as of">分析师预期观察日</dt><dd>2026-12-13</dd>
+                <dt data-en="Latest macro release">宏观最新可见记录</dt><dd>2026-12-18</dd>
+              </dl>
+              <p class="note" data-en="The update date reflects the initial data import or the most recent change. Reference periods vary across macroeconomic indicators.">更新日期取首次同步或最近一次数据变动的日期。各项宏观指标的统计期可能不同。</p>
+            </details>
+          </article>
+        </section>
+        <section data-page="research" hidden>
+          <h2 lang="en">Research &amp; Notes</h2>
+          <p class="research-status" data-en="Work in progress.">内容准备中。</p>
+        </section>
+        <section data-page="rights" hidden>
+          <h2 lang="en">Citation &amp; Permissions</h2>
+          <p data-en="When citing original work from this site, please include the author’s name (Adrian Wang), the project title, the date of the data update and a link to the original page.">引用本站原创内容时，请注明 Adrian Wang、项目名称、数据更新日期及原文链接。</p>
+          <p data-en="Please obtain permission from the author before republication or commercial use.">转载或商业使用请事先征得作者许可。</p>
+          <p data-en="Third-party materials are subject to their respective licenses. This site is for research purposes only and does not provide investment advice.">第三方资料按各自授权使用。本站仅供研究交流，不构成投资建议。</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <footer lang="en"><span>© 2026 Adrian Wang</span><a href="#rights">Citation &amp; Permissions</a></footer>
+</div>
+<script>
+// Shared by both standalone pages. Do not replace interactive nodes when switching.
+function initLanguage(onChange = () => {}) {
+  const storageKey = 'adrian-wang.site-language';
+  const choices = [...document.querySelectorAll('.language button')];
+  const links = [...document.querySelectorAll('[data-site-link]')];
+  const labels = [];
+  for (const [key, attr] of [['en', null], ['label-en', 'aria-label'], ['alt-en', 'alt'], ['href-en', 'href']]) {
+    for (const el of document.querySelectorAll('[data-' + key + ']')) {
+      const zh = attr ? el.getAttribute(attr) : el.textContent;
+      const en = el.getAttribute('data-' + key);
+      labels.push(lang => {
+        const value = lang === 'en' ? en : zh;
+        if (attr) el.setAttribute(attr, value);
+        else el.textContent = value;
+      });
+    }
+  }
+  function saved() {
+    try { return localStorage.getItem(storageKey); } catch { return null; }
+  }
+  function apply(lang, updateUrl) {
+    const english = lang === 'en';
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    for (const setLabel of labels) setLabel(lang);
+    for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    // Carry the choice across local files even when storage is disabled or per-file.
+    for (const link of links) {
+      const destination = new URL(link.href);
+      destination.searchParams.set('lang', lang);
+      link.href = destination.href;
+    }
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      try { history.replaceState(history.state, '', url); } catch { /* restricted file viewer */ }
+    }
+    onChange(lang);
+  }
+  function choose(lang) {
+    try { localStorage.setItem(storageKey, lang); } catch { /* preference stays in the URL */ }
+    apply(lang, true);
+  }
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      const focused = button === document.activeElement;
+      choose(button.dataset.lang);
+      if (focused && !button.getClientRects().length) {
+        choices.find(other => other !== button).focus({preventScroll:true});
+      }
+    });
+  }
+  const requested = new URL(location.href).searchParams.get('lang');
+  const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (returning && saved()) apply(saved(), true);
+  else if (requested === 'zh' || requested === 'en') choose(requested);
+  else apply(saved() === 'en' ? 'en' : 'zh', false);
+
+  // Traversing history can change both query and hash without firing hashchange.
+  function restore() {
+    const current = document.documentElement.lang === 'en' ? 'en' : 'zh';
+    const lang = saved() || current;
+    const query = new URL(location.href).searchParams.get('lang');
+    if (current !== lang || (query && query !== lang)) apply(lang, true);
+    else onChange(lang);
+  }
+  window.addEventListener('popstate', restore);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore();
+  });
+}
+
+function showPage() {
+  const pages = Array.from(document.querySelectorAll('[data-page]'));
+  const active = pages.find(p => p.dataset.page === location.hash.slice(1)) || pages[0];
+  for (const page of pages) page.hidden = page !== active;
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#' + active.dataset.page) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = document.querySelector('h1').textContent + ' · ' + active.querySelector('h2').textContent;
+}
+window.addEventListener('hashchange',showPage);
+initLanguage(showPage);
+</script>
+</body>
+</html>

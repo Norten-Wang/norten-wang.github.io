@@ -42,7 +42,7 @@
     .toolbar .language{margin:-10px -5px 0 0}
     html[lang="zh-CN"] .research-status{font:15px/1.65 "Microsoft YaHei",sans-serif}
     html[lang=en] main{line-height:1.75}
-    html[lang=en] [data-page="home"]>p{text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
+    html[lang=en] main :is(p,blockquote){text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
     html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
     html[lang=en] .fields li{white-space:normal}
     html[lang=en] .fields li+li:before{content:none}
@@ -52,6 +52,7 @@
     .fields li+li:before{content:'·';margin:0 1em;color:var(--muted)}
     .signature{margin:38px 0 0;padding:0 0 0 19px;border-left:2px solid #a4bdb5}
     .signature blockquote{margin:0;color:var(--ink);font:italic 20px/1.5 var(--serif);text-wrap:balance}
+    html[lang=en] .signature blockquote{max-width:22em;text-wrap:pretty}
     .signature figcaption{margin-top:8px;color:var(--muted);font:15px/1.5 var(--serif)}
     .signature a{color:inherit}
     .research-status{font:italic 19px/1.65 var(--serif);color:var(--muted)}
@@ -61,6 +62,7 @@
     .research-status{margin-top:16px}
     .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 15px}
     h3{font-size:19px;font-weight:600;color:var(--ink);line-height:1.6}
+    html[lang="zh-CN"] .entry h3{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
     .entry .status a{white-space:nowrap}
     .entry>p{font-size:15px;margin:13px 0 15px}
     .entry .status, .dates{font-size:13px;color:var(--muted)}
@@ -165,7 +167,7 @@
       <main aria-live="polite">
         <section data-page="projects">
 <h2 lang="en">Projects</h2><div class="entries" data-directory="projects"><article data-folder="sector-monitor" class="entry">
-  <div class="head"><h3 lang="en"><a class="open" href="sector-monitor/index.html" data-site-link>Sector Fundamentals &amp; Macro Monitor</a></h3><span class="status"><a href="sector-monitor/index.html" data-site-link data-en="View snapshots →">查看快照 →</a></span></div>
+  <div class="head"><h3><a class="open" href="sector-monitor/index.html" data-site-link><span data-en="Sector Fundamentals &amp; Macro Monitor">行业景气与宏观观察</span></a></h3><span class="status"><a href="sector-monitor/index.html" data-site-link data-en="View snapshots →">查看快照 →</a></span></div>
   <p data-en="This dashboard tracks earnings and analyst forecast revisions across 31 Shenwan Level 1 industries in China’s A-share market, alongside macroeconomic indicators for China and the United States. Historical views show what information was available on each observation date.">跟踪申万 31 个一级行业的盈利表现与分析师预期修正，结合中美宏观指标，回看不同观察日可获得的信息。</p>
   <div class="dates"><span data-en="Data updated">数据更新于</span> <time datetime="2026-12-18">2026-12-18</time></div>
   <details>

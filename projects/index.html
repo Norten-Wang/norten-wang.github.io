@@ -10,26 +10,35 @@
   <style>
     :root{--ink:#153440;--text:#30454b;--muted:#586c70;--link:#006558;--rule:#d2dcd8;--paper:#faf9f5;--serif:Georgia,"Times New Roman",serif}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--text);font:16px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-    .page{max-width:1030px;margin:clamp(32px,8vh,98px) auto 0;padding:0 48px}
-    .layout{display:grid;grid-template-columns:26% minmax(0,1fr);gap:8%;padding:52px 0 64px;min-height:538px;border-top:3px solid var(--ink)}
-    .portrait{max-width:188px;margin-bottom:24px}
+    /* Keep the original 16px scale through Full HD. Cap growth in short windows. */
+    html{font-size:16px}
+    @media screen and (min-width:1921px){
+      html{--wide-size:calc(8px + 100vw / 240);font-size:clamp(16px,min(var(--wide-size),2vh),20.8px)}
+    }
+    /* A 4K desktop at 150% scaling has a 2560 CSS pixel viewport. */
+    @media screen and (min-width:1921px) and (min-resolution:1.25dppx){
+      html{--wide-size:calc(1.6px + .75vw)}
+    }
+    body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .page{max-width:64.375rem;margin:clamp(32px,8vh,6.125rem) auto 0;padding:0 3rem}
+    .layout{display:grid;grid-template-columns:26% minmax(0,1fr);gap:8%;padding:3.25rem 0 4rem;min-height:33.625rem;border-top:3px solid var(--ink)}
+    .portrait{max-width:11.75rem;margin-bottom:1.5rem}
     .portrait img,.portrait svg{display:block;width:100%;height:auto;border-radius:3px}
     .portrait img+svg{display:none}
     h1,h2,h3,p{margin:0}
-    h1,h2{font:400 28px/1.24 var(--serif);color:var(--ink);letter-spacing:-.025em}
-    h1{font-size:clamp(31px,3.95vw,42px);letter-spacing:-.04em}
-    h2+p, p+p{margin-top:16px}
+    h1,h2{font:400 1.75rem/1.24 var(--serif);color:var(--ink);letter-spacing:-.025em}
+    h1{font-size:clamp(31px,3.95vw,2.625rem);letter-spacing:-.04em}
+    h2+p, p+p{margin-top:1rem}
     p{text-wrap:pretty}
-    .sub{font:italic 17px/1.6 var(--serif);color:var(--muted);margin:4px 0 12px}
+    .sub{font:italic 1.0625rem/1.6 var(--serif);color:var(--muted);margin:.25rem 0 .75rem}
     a,summary{color:var(--link);cursor:pointer;text-underline-offset:.25em;text-decoration:none}
     a:hover,summary:hover{text-decoration:underline}
     a:focus-visible,summary:focus-visible{outline:2px solid #b67332;outline-offset:4px}
-    .email{display:inline-flex;align-items:center;gap:7px;font:16px/1.6 var(--serif);max-width:100%;overflow-wrap:anywhere}
-    .email svg{flex:none}
-    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);margin-bottom:36px}
-    nav{display:flex;flex-wrap:wrap;gap:8px 36px}
-    nav a{font:19px/1.5 var(--serif);color:var(--muted);padding:0 0 13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+    .email{display:inline-flex;align-items:center;gap:.4375rem;font:1rem/1.6 var(--serif);max-width:100%;overflow-wrap:anywhere}
+    .email svg{flex:none;width:1rem;height:1rem}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--rule);margin-bottom:2.25rem}
+    nav{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem}
+    nav a{font:1.1875rem/1.5 var(--serif);color:var(--muted);padding:0 0 .8125rem;border-bottom:2px solid transparent;margin-bottom:-1px}
     nav a:hover,nav [aria-current]{color:var(--link);border-bottom-color:currentColor;text-decoration:none}
     .language{display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;color:var(--muted);font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
 .language button{margin:0;padding:0 5px;min-width:35px;min-height:40px;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -39,42 +48,42 @@
 .language button:focus-visible{outline:2px solid #b67332;outline-offset:1px}
 @media(max-width:670px){.language button{min-height:44px}}
 
-    .toolbar .language{margin:-10px -5px 0 0}
-    html[lang="zh-CN"] .research-status{font:15px/1.65 "Microsoft YaHei",sans-serif}
+    .toolbar .language{font-size:.8125rem;margin:-.625rem -.3125rem 0 0}
+    .toolbar .language button{min-width:2.1875rem;padding:0 .3125rem}
+    html[lang="zh-CN"] .research-status{font:.9375rem/1.65 "Microsoft YaHei",sans-serif}
     html[lang=en] main{line-height:1.75}
     html[lang=en] main :is(p,blockquote){text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
-    html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+    html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3125rem .625rem}
     html[lang=en] .fields li{white-space:normal}
     html[lang=en] .fields li+li:before{content:none}
-    .fields{margin-top:36px}
-    .fields ul{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+    .fields{margin-top:2.25rem}
+    .fields ul{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:.875rem 0 0;padding:0;font-size:.9375rem}
     .fields li{white-space:nowrap}
     .fields li+li:before{content:'·';margin:0 1em;color:var(--muted)}
-    .signature{margin:38px 0 0;padding:0 0 0 19px;border-left:2px solid #a4bdb5}
-    .signature blockquote{margin:0;color:var(--ink);font:italic 20px/1.5 var(--serif);text-wrap:balance}
+    .signature{margin:2.375rem 0 0;padding:0 0 0 1.1875rem;border-left:2px solid #a4bdb5}
+    .signature blockquote{margin:0;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-wrap:balance}
     html[lang=en] .signature blockquote{max-width:22em;text-wrap:pretty}
-    .signature figcaption{margin-top:8px;color:var(--muted);font:15px/1.5 var(--serif)}
+    .signature figcaption{margin-top:.5rem;color:var(--muted);font:.9375rem/1.5 var(--serif)}
     .signature a{color:inherit}
-    .research-status{font:italic 19px/1.65 var(--serif);color:var(--muted)}
-    .entry{margin-top:25px}
-    .entry+.entry{border-top:1px solid var(--rule);padding-top:25px}
+    .research-status{font:italic 1.1875rem/1.65 var(--serif);color:var(--muted);margin-top:1rem}
+    .entry{margin-top:1.5625rem}
+    .entry+.entry{border-top:1px solid var(--rule);padding-top:1.5625rem}
     .entries:not(:empty)+.research-status{display:none}
-    .research-status{margin-top:16px}
-    .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 15px}
-    h3{font-size:19px;font-weight:600;color:var(--ink);line-height:1.6}
+    .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem .9375rem}
+    h3{font-size:1.1875rem;font-weight:600;color:var(--ink);line-height:1.6}
     html[lang="zh-CN"] .entry h3{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
     .entry .status a{white-space:nowrap}
-    .entry>p{font-size:15px;margin:13px 0 15px}
-    .entry .status, .dates{font-size:13px;color:var(--muted)}
-    .dates{font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:12px}
-    time{color:var(--ink);margin-left:8px}
-    details{margin-top:9px;font-size:13px}
+    .entry>p{font-size:.9375rem;margin:.8125rem 0 .9375rem}
+    .entry .status, .dates{font-size:.8125rem;color:var(--muted)}
+    .dates{font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:.75rem}
+    time{color:var(--ink);margin-left:.5rem}
+    details{margin-top:.5625rem;font-size:.8125rem}
     summary{width:fit-content}
-    dl{display:grid;grid-template-columns:max-content auto;gap:3px 18px;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+    dl{display:grid;grid-template-columns:max-content auto;gap:.1875rem 1.125rem;margin:.75rem 0 .375rem;font-variant-numeric:tabular-nums}
     dd{margin:0}
-    .note{color:var(--muted);font-size:13px}
-    footer{border-top:1px solid var(--rule);padding:18px 0 28px;display:flex;gap:15px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
-    footer span{font:15px var(--serif)}
+    .note{color:var(--muted);font-size:.8125rem}
+    footer{border-top:1px solid var(--rule);padding:1.125rem 0 1.75rem;display:flex;gap:.9375rem;align-items:center;justify-content:space-between;font-size:.8125rem;color:var(--muted)}
+    footer span{font:.9375rem var(--serif)}
     footer a{color:inherit}
     @media(max-width:880px){
       .page{padding:0 5vw}

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="x-dns-prefetch-control" content="off">
-  <title lang="en">Adrian Wang · About Me</title>
+  <title lang="en">Adrian Wang · Projects</title>
   <style>
     :root{--ink:#153440;--text:#30454b;--muted:#586c70;--link:#006558;--rule:#d2dcd8;--paper:#faf9f5;--serif:Georgia,"Times New Roman",serif}
     *{box-sizing:border-box}
@@ -75,7 +75,23 @@
     .entry .status a{white-space:nowrap}
     .entry>p{font-size:.9375rem;margin:.8125rem 0 .9375rem}
     .entry .status, .dates{font-size:.8125rem;color:var(--muted)}
-    .dates{font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:.75rem}
+    .monitor-info{margin-top:.65rem;padding-bottom:1rem;border-bottom:1px solid var(--rule);font-size:.9375rem}
+    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty}
+    .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.8125rem;line-height:1.5rem}
+    .monitor-meta .dates{display:inline-flex;align-items:baseline;gap:.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .monitor-meta time{color:inherit;margin:0}
+    .monitor-meta .status{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 1rem;margin-left:auto}
+    .monitor-meta .status a{font-weight:600}
+    .entry:has(>.monitor-info)+.entry{border-top:0;padding-top:0}
+    @media(max-width:670px){
+      .monitor-info{padding-bottom:.5rem}
+      .monitor-meta{margin-top:.375rem;align-items:center}
+      .monitor-meta .status a{display:inline-flex;align-items:center;min-height:44px}
+    }
+    @media(max-width:380px){
+      .monitor-meta{column-gap:.5rem}
+      .monitor-meta .dates,.monitor-meta .status{font-size:.75rem}
+    }
     time{color:var(--ink);margin-left:.5rem}
     details{margin-top:.5625rem;font-size:.8125rem}
     summary{width:fit-content}
@@ -162,9 +178,9 @@
     <div>
       <div class="toolbar">
         <nav aria-label="主导航" data-label-en="Main navigation">
-          <a href="index.html" data-site-link data-nav="home" lang="en" aria-current="page">Home</a>
-          <a href="projects/index.html" data-site-link data-nav="projects" lang="en">Projects</a>
-          <a href="research-notes/index.html" data-site-link data-nav="research" lang="en">Research &amp; Notes</a>
+          <a href="../index.html" data-site-link data-nav="home" lang="en">Home</a>
+          <a href="../projects/index.html" data-site-link data-nav="projects" lang="en" aria-current="page">Projects</a>
+          <a href="../research-notes/index.html" data-site-link data-nav="research" lang="en">Research &amp; Notes</a>
         </nav>
         <div class="language" role="group" aria-label="语言" data-label-en="Language">
   <button type="button" lang="zh-CN" data-lang="zh" aria-label="中文" aria-pressed="true">中文</button>
@@ -174,25 +190,21 @@
 
       </div>
       <main aria-live="polite">
-        <section data-page="home">
-<h2 lang="en">About Me</h2>
-<p data-en="My research lies at the intersection of empirical asset pricing and financial econometrics. I study the low-dimensional factor structure of asset returns, with a particular interest in the statistical identification of latent factors, their economic interpretation, and the incremental pricing information they provide.">我的研究聚焦于实证资产定价与金融计量经济学的交叉领域。我尤其关注资产收益的低维因子结构，以及潜在因子的统计识别、经济含义与增量定价信息。</p>
-<div class="fields"><h2 lang="en">Research Interests</h2><ul><li data-en="Asset Pricing">资产定价</li><li data-en="Financial Econometrics">金融计量</li><li data-en="Quantitative Investing">量化投资</li><li data-en="Portfolio Optimization">组合优化</li></ul></div>
-<figure class="signature" lang="en">
-  <blockquote cite="https://www.berkshirehathaway.com/news/nov1626.pdf">“[Kindness] compounds, and at a better rate than anything Charlie and I ever bought.”</blockquote>
-  <figcaption>— <a href="https://www.berkshirehathaway.com/news/nov1626.pdf" target="_blank" rel="noopener noreferrer">Warren Buffett</a></figcaption>
-</figure>
-</section>
-<section data-page="rights" hidden>
-<h2 lang="en">Citation &amp; Permissions</h2>
-<p data-en="When citing original work from this site, please include the author’s name (Adrian Wang), the project title, the date of the data update and a link to the original page.">引用本站原创内容时，请注明 Adrian Wang、项目名称、数据更新日期及原文链接。</p>
-<p><span data-en="For republication or commercial use, please ">转载或商业使用请先</span><a href="mailto:rtwang2000@gmail.com" data-en="contact me">联系作者</a><span data-en=".">。</span></p>
-<p data-en="Third-party materials are subject to their respective licenses. This site is for research purposes only and does not provide investment advice.">第三方资料按各自授权使用。本站仅供研究交流，不构成投资建议。</p>
-</section>
+        <section data-page="projects">
+<h2 lang="en">Projects</h2><div class="entries" data-directory="projects"><article data-folder="sector-monitor" class="entry">
+  <h3><a class="open" href="sector-monitor/index.html" data-site-link><span data-en="China A-Share Market Monitor">A股市场观察</span></a></h3>
+  <div class="monitor-info">
+    <p class="monitor-lead" data-en="The dashboard tracks A-share indices, factor returns and long-only excess returns across stock universes. It covers earnings and analyst forecast revisions for 31 Shenwan sectors and macroeconomic trends in China and the U.S.">跟踪 A 股宽基指数走势，比较不同股票池的因子收益及多头组合相对基准指数的超额收益。结合申万 31 个一级行业的盈利表现、分析师预期修正和各观察日可得的中美宏观数据，回看不同阶段的行业景气与市场风格变化。</p>
+    <div class="monitor-meta">
+      <div class="dates"><span data-en="Data updated">数据更新于</span> <time datetime="2026-12-18">2026-12-18</time></div>
+      <span class="status"><a href="sector-monitor/index.html" data-site-link data-en="View snapshots →">查看快照 →</a></span>
+    </div>
+  </div>
+</article></div></section>
       </main>
     </div>
   </div>
-  <footer lang="en"><span>© 2026 Adrian Wang</span><a href="index.html#rights" data-site-link>Citation &amp; Permissions</a></footer>
+  <footer lang="en"><span>© 2026 Adrian Wang</span><a href="../index.html#rights" data-site-link>Citation &amp; Permissions</a></footer>
 </div>
 <script>
 // Shared by both standalone pages. Do not replace interactive nodes when switching.
@@ -279,6 +291,45 @@ function showPage() {
 }
 window.addEventListener('hashchange',showPage);
 const refreshLanguage = initLanguage(showPage);
+// GitHub Pages builds the list of folder names. Local files already have their entries.
+async function refreshCatalog() {
+  if (location.protocol === 'file:') return;
+  const list = document.querySelector('.entries');
+  const base = new URL('./', location.href);
+  const local = [...list.children].map(el => el.dataset.folder);
+  let folders = local;
+  try {
+    const response = await fetch('catalog.json', {cache: 'no-cache'});
+    if (response.ok) {
+      const paths = await response.json();
+      const prefix = '/' + list.dataset.directory + '/';
+      folders = paths.filter(path => path.startsWith(prefix))
+        .map(path => path.slice(prefix.length))
+        .filter(path => /^[a-z0-9-]+\/entry\.html$/.test(path))
+        .map(path => path.split('/')[0]);
+    }
+  } catch {
+    // Other static hosts can still refresh the entries known at local build time.
+  }
+  const articles = await Promise.all(folders.map(async folder => {
+    const url = new URL(folder + '/entry.html', base);
+    const response = await fetch(url, {cache: 'no-cache'});
+    if (!response.ok) throw Error('Entry unavailable');
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const article = doc.querySelector('article.entry');
+    if (!article) throw Error('Entry missing');
+    article.dataset.folder = folder;
+    for (const link of article.querySelectorAll('a[href="index.html"]')) {
+      link.setAttribute('href', folder + '/index.html');
+    }
+    const current = [...list.children].find(el => el.dataset.folder === folder);
+    if (current?.querySelector('details[open]')) article.querySelector('details')?.setAttribute('open','');
+    return article;
+  }));
+  list.replaceChildren(...articles);
+  refreshLanguage();
+}
+refreshCatalog().catch(() => { /* Keep the static list if a request failed. */ });
 
 </script>
 </body>

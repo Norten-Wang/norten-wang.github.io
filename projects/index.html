@@ -75,7 +75,23 @@
     .entry .status a{white-space:nowrap}
     .entry>p{font-size:.9375rem;margin:.8125rem 0 .9375rem}
     .entry .status, .dates{font-size:.8125rem;color:var(--muted)}
-    .dates{font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:.75rem}
+    .monitor-info{margin-top:.65rem;padding-bottom:1rem;border-bottom:1px solid var(--rule);font-size:.9375rem}
+    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty}
+    .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.8125rem;line-height:1.5rem}
+    .monitor-meta .dates{display:inline-flex;align-items:baseline;gap:.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .monitor-meta time{color:inherit;margin:0}
+    .monitor-meta .status{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 1rem;margin-left:auto}
+    .monitor-meta .status a{font-weight:600}
+    .entry:has(>.monitor-info)+.entry{border-top:0;padding-top:0}
+    @media(max-width:670px){
+      .monitor-info{padding-bottom:.5rem}
+      .monitor-meta{margin-top:.375rem;align-items:center}
+      .monitor-meta .status a{display:inline-flex;align-items:center;min-height:44px}
+    }
+    @media(max-width:380px){
+      .monitor-meta{column-gap:.5rem}
+      .monitor-meta .dates,.monitor-meta .status{font-size:.75rem}
+    }
     time{color:var(--ink);margin-left:.5rem}
     details{margin-top:.5625rem;font-size:.8125rem}
     summary{width:fit-content}
@@ -176,18 +192,14 @@
       <main aria-live="polite">
         <section data-page="projects">
 <h2 lang="en">Projects</h2><div class="entries" data-directory="projects"><article data-folder="sector-monitor" class="entry">
-  <div class="head"><h3><a class="open" href="sector-monitor/index.html" data-site-link><span data-en="Sector Fundamentals &amp; Macro Monitor">行业景气与宏观观察</span></a></h3><span class="status"><a href="sector-monitor/index.html" data-site-link data-en="View snapshots →">查看快照 →</a></span></div>
-  <p data-en="This dashboard tracks earnings and analyst forecast revisions across 31 Shenwan Level 1 industries in China’s A-share market, alongside macroeconomic indicators for China and the United States. Historical views show what information was available on each observation date.">跟踪申万 31 个一级行业的盈利表现与分析师预期修正，结合中美宏观指标，回看不同观察日可获得的信息。</p>
-  <div class="dates"><span data-en="Data updated">数据更新于</span> <time datetime="2026-12-18">2026-12-18</time></div>
-  <details>
-    <summary data-en="Data dates by section">各模块数据日期</summary>
-    <dl>
-      <dt data-en="Reporting period">财报期</dt><dd>2026Q3</dd>
-      <dt data-en="Analyst estimates as of">分析师预期观察日</dt><dd>2026-12-13</dd>
-      <dt data-en="Latest macro release">宏观最新可见记录</dt><dd>2026-12-18</dd>
-    </dl>
-    <p class="note" data-en="The update date reflects the initial data import or the most recent change. Reference periods vary across macroeconomic indicators.">更新日期取首次同步或最近一次数据变动的日期。各项宏观指标的统计期可能不同。</p>
-  </details>
+  <h3><a class="open" href="sector-monitor/index.html" data-site-link><span data-en="China A-Share Market Monitor">A股市场观察</span></a></h3>
+  <div class="monitor-info">
+    <p class="monitor-lead" data-en="The dashboard tracks A-share indices, factor returns and long-only excess returns across stock universes. It covers earnings and analyst forecast revisions for 31 Shenwan sectors and macroeconomic trends in China and the U.S.">跟踪 A 股宽基指数走势，比较不同股票池的因子收益及多头组合相对基准指数的超额收益。结合申万 31 个一级行业的盈利表现、分析师预期修正和各观察日可得的中美宏观数据，回看不同阶段的行业景气与市场风格变化。</p>
+    <div class="monitor-meta">
+      <div class="dates"><span data-en="Data updated">数据更新于</span> <time datetime="2026-12-18">2026-12-18</time></div>
+      <span class="status"><a href="sector-monitor/index.html" data-site-link data-en="View snapshots →">查看快照 →</a></span>
+    </div>
+  </div>
 </article></div></section>
       </main>
     </div>

@@ -1,4 +1,0 @@
----
-layout: null
----
-{{ site.static_files | where: "name", "entry.html" | map: "path" | sort | jsonify }}

@@ -75,17 +75,24 @@
     .entry .status a{white-space:nowrap}
     .entry>p{font-size:.9375rem;margin:.8125rem 0 .9375rem}
     .entry .status, .dates{font-size:.8125rem;color:var(--muted)}
-    .monitor-info{margin-top:.65rem;padding-bottom:1rem;border-bottom:1px solid var(--rule);font-size:.9375rem}
-    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty}
-    .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.8125rem;line-height:1.5rem}
+    .monitor-info{--title-height:1.9rem;position:relative;padding-bottom:1rem;border-bottom:1px solid var(--rule);font-size:.9375rem}
+    .monitor-info h3{display:flex;align-items:center;min-height:var(--title-height);padding-right:4.25rem;text-wrap:balance}
+    .monitor-intro{margin:0;font-size:inherit}
+    .monitor-intro summary{position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:flex-end;gap:.5rem;min-width:3.5rem;min-height:var(--title-height);padding:0 .125rem 0 0;list-style:none;font-size:.8125rem}
+    .monitor-intro summary::-webkit-details-marker{display:none}
+    .monitor-intro summary::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
+    .monitor-intro[open] summary::after{transform:translateY(.1rem) rotate(225deg)}
+    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty;padding:.65rem 0 .375rem}
+    .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.4375rem;line-height:1.5rem}
     .monitor-meta .dates{display:inline-flex;align-items:baseline;gap:.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
     .monitor-meta time{color:inherit;margin:0}
     .monitor-meta .status{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 1rem;margin-left:auto}
     .monitor-meta .status a{font-weight:600}
     .entry:has(>.monitor-info)+.entry{border-top:0;padding-top:0}
     @media(max-width:670px){
-      .monitor-info{padding-bottom:.5rem}
-      .monitor-meta{margin-top:.375rem;align-items:center}
+      .monitor-info{--title-height:44px;padding-bottom:.5rem}
+      .monitor-lead{padding:.25rem 0 .375rem}
+      .monitor-meta{margin-top:0;align-items:center}
       .monitor-meta .status a{display:inline-flex;align-items:center;min-height:44px}
     }
     @media(max-width:380px){
@@ -192,9 +199,12 @@
       <main aria-live="polite">
         <section data-page="projects">
 <h2 lang="en">Projects</h2><div class="entries" data-directory="projects"><article data-folder="sector-monitor" class="entry">
-  <h3><a class="open" href="sector-monitor/index.html" data-site-link><span data-en="China A-Share Market Monitor">A股市场观察</span></a></h3>
   <div class="monitor-info">
-    <p class="monitor-lead" data-en="This weekly dashboard tracks China’s A-share market and investor sentiment, with a focus on how well the major indices reflect the performance of most stocks. Across 31 Shenwan sectors, it examines whether reported profitability and analysts’ earnings forecasts for the following year move in the same direction. Monthly factor returns across stock universes show how investment styles have fared. Historical views include only the Chinese and U.S. macroeconomic data available at the time.">这份看板按周跟踪 A 股市场走势和投资者情绪，关注主要指数的涨跌能否代表多数个股的表现。行业分析覆盖申万 31 个一级行业，重点看企业盈利能力与分析师对次年盈利的预期是否同向变化。不同股票池的月度因子收益反映市场风格的变化。回看历史时，只显示当时已公布的中美宏观数据。</p>
+    <h3><a class="open" href="sector-monitor/index.html" data-site-link><span data-en="China A-Share Market Monitor">A股市场观察</span></a></h3>
+    <details class="monitor-intro">
+      <summary aria-label="项目简介" data-label-en="About this project"><span data-en="About">简介</span></summary>
+      <p class="monitor-lead" data-en="This weekly dashboard tracks China’s A-share market and investor sentiment, with a focus on how well the major indices reflect the performance of most stocks. Across 31 Shenwan sectors, it examines whether reported profitability and analysts’ earnings forecasts for the following year move in the same direction. Monthly factor returns across stock universes show how investment styles have fared. Historical views include only the Chinese and U.S. macroeconomic data available at the time.">这份看板按周跟踪 A 股市场走势和投资者情绪，关注主要指数的涨跌能否代表多数个股的表现。行业分析覆盖申万 31 个一级行业，重点看企业盈利能力与分析师对次年盈利的预期是否同向变化。不同股票池的月度因子收益反映市场风格的变化。回看历史时，只显示当时已公布的中美宏观数据。</p>
+    </details>
     <div class="monitor-meta">
       <div class="dates"><span data-en="Data updated">数据更新于</span> <time datetime="2026-12-18">2026-12-18</time></div>
       <span class="status"><a href="sector-monitor/index.html" data-site-link data-en="View snapshots →">查看快照 →</a></span>

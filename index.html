@@ -52,7 +52,7 @@
     .toolbar .language button{min-width:2.1875rem;padding:0 .3125rem}
     html[lang="zh-CN"] .research-status{font:.9375rem/1.65 "Microsoft YaHei",sans-serif}
     html[lang=en] main{line-height:1.75}
-    html[lang=en] main :is(p,blockquote){text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
+    html[lang=en] main p{text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
     html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3125rem .625rem}
     html[lang=en] .fields li{white-space:normal}
     html[lang=en] .fields li+li:before{content:none}
@@ -61,8 +61,7 @@
     .fields li{white-space:nowrap}
     .fields li+li:before{content:'·';margin:0 1em;color:var(--muted)}
     .signature{margin:2.375rem 0 0;padding:0 0 0 1.1875rem;border-left:2px solid #a4bdb5}
-    .signature blockquote{margin:0;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-wrap:balance}
-    html[lang=en] .signature blockquote{max-width:22em;text-wrap:pretty}
+    .signature blockquote{margin:0;max-width:22em;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-align:left;hyphens:manual;text-wrap:balance}
     .signature figcaption{margin-top:.5rem;color:var(--muted);font:.9375rem/1.5 var(--serif)}
     .signature a{color:inherit}
     .research-status{font:italic 1.1875rem/1.65 var(--serif);color:var(--muted);margin-top:1rem}
@@ -82,7 +81,11 @@
     .monitor-intro summary::-webkit-details-marker{display:none}
     .monitor-intro summary::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
     .monitor-intro[open] summary::after{transform:translateY(.1rem) rotate(225deg)}
-    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty;padding:.65rem 0 .375rem}
+    .monitor-lead{padding:.65rem 0 .375rem}
+    [data-page="home"]>h2+p[data-en],
+    .monitor-intro .monitor-lead>p{text-align:left;text-align-last:auto;hyphens:manual;overflow-wrap:break-word}
+    [data-page="home"]>h2+p[data-en]>span,
+    .monitor-intro .monitor-lead>p>span{display:inline-block;vertical-align:top;max-width:100%}
     .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.4375rem;line-height:1.5rem}
     .monitor-meta .dates{display:inline-flex;align-items:baseline;gap:.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
     .monitor-meta time{color:inherit;margin:0}
@@ -291,6 +294,87 @@ function initLanguage(onChange = () => {}) {
   return () => apply(document.documentElement.lang === 'en' ? 'en' : 'zh', false);
 }
 
+// Keep the text selectable and cap the adjustment on lines with few spaces.
+function fitIntro(p) {
+  const width = p.getBoundingClientRect().width;
+  if (!width) return;
+  const chinese = document.documentElement.lang === 'zh-CN';
+  const em = parseFloat(getComputedStyle(p).fontSize);
+  const key = document.documentElement.lang + '/' + width + '/' + em;
+  if (p.firstElementChild && p.dataset.fitted === key) return;
+  const text = p.textContent;
+  if (!text || !text.trim()) return;
+  // Keep opening/closing punctuation with the adjacent character, and Latin terms intact.
+  const tokens = chinese
+    ? /[（《“‘「【]*(?:[A-Za-z0-9]+(?:[./-][A-Za-z0-9]+)*(?: [股个])?|\S)[，。！？、：；…）”’》】」%]*/gu
+    : /\S+/g;
+  const words = [...text.matchAll(tokens)];
+  p.textContent = text;
+  const range = document.createRange();
+  // Measure once with the actual font, before wrapping.
+  p.style.whiteSpace = 'pre';
+  const edges = words.map(word => {
+    range.setStart(p.firstChild, word.index);
+    range.setEnd(p.firstChild, word.index + word[0].length);
+    return range.getBoundingClientRect();
+  });
+  p.style.removeProperty('white-space');
+  // Pick line breaks for the entire paragraph, avoiding a lone word at the end.
+  const count = words.length;
+  // Chinese uses a small change in tracking only. Leave mixed-script spaces alone.
+  const {minimum, maximum, spaceWeight} = chinese
+    ? {minimum: -0.021, maximum: 0.026, spaceWeight: 0}
+    : {minimum: -0.007, maximum: 0.018, spaceWeight: 12};
+  const best = [];
+  best[count] = {cost: 0};
+  for (let i = count - 1; i >= 0; i--) {
+    for (let j = i + 1; j <= count; j++) {
+      const end = words[j-1].index + words[j-1][0].length;
+      const natural = edges[j-1].right - edges[i].left;
+      const spare = (width - 1 - natural) / em;
+      const units = end - words[i].index + spaceWeight * (j - i - 1);
+      if (spare < minimum * units && j > i + 1) break;
+      const tracking = Math.max(minimum, Math.min(spare / units, j === count ? 0 : maximum));
+      const short = j === count ? 0 : Math.max(0, spare - tracking * units);
+      const widow = j === count && j - i < (chinese ? 4 : 2) ? 12 : 0;
+      // Prefer a sentence boundary over leaving the next sentence's first character alone.
+      const isolated = chinese && j < count && j - i > 1 && words[j-1][0].length === 1
+        && /[，。！？；：]$/.test(words[j-2][0]);
+      const cost = 1 + (tracking / maximum) ** 2 + 3 * short ** 2
+        + widow + (isolated ? 0.8 : 0) + best[j].cost;
+      if (!best[i] || cost < best[i].cost) best[i] = {cost, j, end, tracking};
+    }
+  }
+  const rows = [];
+  let previousEnd = 0;
+  for (let i = 0; i < count; i = best[i].j) {
+    const {end, tracking} = best[i];
+    const row = document.createElement('span');
+    row.textContent = text.slice(words[i].index, end);
+    row.style.letterSpacing = tracking + 'em';
+    if (spaceWeight) row.style.wordSpacing = spaceWeight * tracking + 'em';
+    if (words[i].index > previousEnd) rows.push(text.slice(previousEnd, words[i].index));
+    previousEnd = end;
+    rows.push(row);
+  }
+  p.replaceChildren(...rows);
+  p.dataset.fitted = key;
+}
+
+function fitOpenIntro() {
+  document.querySelectorAll(
+    '[data-page="home"]:not([hidden]) > h2 + p[data-en], .monitor-intro[open] .monitor-lead > p[data-en]'
+  ).forEach(fitIntro);
+}
+document.addEventListener('toggle', event => {
+  if (event.target.matches('.monitor-intro[open]')) fitOpenIntro();
+}, true);
+let introFrame;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(introFrame);
+  introFrame = requestAnimationFrame(fitOpenIntro);
+});
+
 function showPage() {
   const pages = Array.from(document.querySelectorAll('[data-page]'));
   const active = pages.find(p => p.dataset.page === location.hash.slice(1)) || pages[0];
@@ -299,6 +383,7 @@ function showPage() {
     if ((link.dataset.nav || link.hash.slice(1)) === active.dataset.page) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  if (active.dataset.page === 'home' || active.dataset.page === 'projects') fitOpenIntro();
   document.title = document.querySelector('h1').textContent + ' · ' + active.querySelector('h2').textContent;
 }
 window.addEventListener('hashchange',showPage);

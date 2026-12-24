@@ -52,7 +52,7 @@
     .toolbar .language button{min-width:2.1875rem;padding:0 .3125rem}
     html[lang="zh-CN"] .research-status{font:.9375rem/1.65 "Microsoft YaHei",sans-serif}
     html[lang=en] main{line-height:1.75}
-    html[lang=en] main :is(p,blockquote){text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
+    html[lang=en] main p{text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
     html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3125rem .625rem}
     html[lang=en] .fields li{white-space:normal}
     html[lang=en] .fields li+li:before{content:none}
@@ -61,8 +61,7 @@
     .fields li{white-space:nowrap}
     .fields li+li:before{content:'·';margin:0 1em;color:var(--muted)}
     .signature{margin:2.375rem 0 0;padding:0 0 0 1.1875rem;border-left:2px solid #a4bdb5}
-    .signature blockquote{margin:0;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-wrap:balance}
-    html[lang=en] .signature blockquote{max-width:22em;text-wrap:pretty}
+    .signature blockquote{margin:0;max-width:22em;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-align:left;hyphens:manual;text-wrap:balance}
     .signature figcaption{margin-top:.5rem;color:var(--muted);font:.9375rem/1.5 var(--serif)}
     .signature a{color:inherit}
     .research-status{font:italic 1.1875rem/1.65 var(--serif);color:var(--muted);margin-top:1rem}
@@ -82,7 +81,11 @@
     .monitor-intro summary::-webkit-details-marker{display:none}
     .monitor-intro summary::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
     .monitor-intro[open] summary::after{transform:translateY(.1rem) rotate(225deg)}
-    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty;padding:.65rem 0 .375rem}
+    .monitor-lead{padding:.65rem 0 .375rem}
+    [data-page="home"]>h2+p[data-en],
+    .monitor-intro .monitor-lead>p{text-align:left;text-align-last:auto;hyphens:manual;overflow-wrap:break-word}
+    [data-page="home"]>h2+p[data-en]>span,
+    .monitor-intro .monitor-lead>p>span{display:inline-block;vertical-align:top;max-width:100%}
     .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.4375rem;line-height:1.5rem}
     .monitor-meta .dates{display:inline-flex;align-items:baseline;gap:.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
     .monitor-meta time{color:inherit;margin:0}
@@ -205,8 +208,8 @@
     <details class="monitor-intro">
       <summary aria-label="项目简介" data-label-en="About this project"><span data-en="About">简介</span></summary>
       <div class="monitor-lead">
-        <p data-en="The monitor tracks weekly movements in China’s A-share market, focusing on market valuations, investor sentiment, fund flows and market risk. For each of six broad market indices, it shows current price-to-earnings and price-to-book ratios alongside their percentile ranks over the past five and ten years. It tracks ETF creations and redemptions, margin financing and equity supply, and uses index drawdowns and volatility to gauge market risk.">按周跟踪 A 股市场走势，从市场估值、投资者情绪、资金供需和市场风险等方面观察市场变化。通过对比六个宽基指数的市盈率、市净率及其近五年和十年的历史分位，考察当前估值所处的历史水平。资金面重点关注 ETF 申赎、融资交易和股票供给，市场风险则通过指数回撤、波动率等指标加以衡量。</p>
-        <p data-en="Across the 31 top-level sectors in the Shenwan classification, the monitor compares valuations, corporate profitability and revisions to forecasts for next year’s earnings. Monthly factor returns across different stock universes highlight shifts in market style. Historical views of key economic indicators for China and the United States include only data released by the selected date.">在行业层面，围绕申万 31 个一级行业，对比各行业的估值水平、企业盈利能力及次年盈利预期的变化。同时，结合不同股票池的月度因子收益，观察市场风格的演变。宏观部分涵盖中国和美国的主要经济指标，回溯历史时仅展示当时已公布的数据。</p>
+        <p data-en="The monitor tracks A-share market valuations each week, showing P/E and P/B ratios for six broad indices alongside their five- and ten-year percentile ranks. A composite index uses trading data to gauge investor sentiment. The monitor compares the topics investors raise in company Q&amp;As with those in the news. It also tracks ETF fund flows, margin financing and equity supply. Index drawdowns and volatility measure market risk.">看板每周跟踪 A 股走势，以六个宽基指数的市盈率、市净率及其近五年和十年的历史分位衡量市场估值。情绪指数综合多项交易指标，反映投资者情绪的变化。市场舆情分析则对比上市公司互动问答与新闻报道的关注点。ETF 申赎、融资交易和股票供给反映资金供需，指数回撤和波动率用于评估市场风险。</p>
+        <p data-en="Across the 31 top-level sectors in the Shenwan classification, the monitor compares valuations and highlights where changes in profitability diverge from revisions to next year’s earnings forecasts. Monthly factor returns across different stock universes reveal shifts in market style. For any past date, the monitor shows only Chinese and US economic data released by then.">行业分析覆盖申万 31 个一级行业，既比较行业间的估值差异，也关注企业盈利能力与次年盈利预期是否同向变化。不同股票池的月度因子收益反映市场风格的演变。回看历史时，页面只展示当时已公布的中美宏观数据。</p>
       </div>
     </details>
     <div class="monitor-meta">
@@ -293,6 +296,87 @@ function initLanguage(onChange = () => {}) {
   return () => apply(document.documentElement.lang === 'en' ? 'en' : 'zh', false);
 }
 
+// Keep the text selectable and cap the adjustment on lines with few spaces.
+function fitIntro(p) {
+  const width = p.getBoundingClientRect().width;
+  if (!width) return;
+  const chinese = document.documentElement.lang === 'zh-CN';
+  const em = parseFloat(getComputedStyle(p).fontSize);
+  const key = document.documentElement.lang + '/' + width + '/' + em;
+  if (p.firstElementChild && p.dataset.fitted === key) return;
+  const text = p.textContent;
+  if (!text || !text.trim()) return;
+  // Keep opening/closing punctuation with the adjacent character, and Latin terms intact.
+  const tokens = chinese
+    ? /[（《“‘「【]*(?:[A-Za-z0-9]+(?:[./-][A-Za-z0-9]+)*(?: [股个])?|\S)[，。！？、：；…）”’》】」%]*/gu
+    : /\S+/g;
+  const words = [...text.matchAll(tokens)];
+  p.textContent = text;
+  const range = document.createRange();
+  // Measure once with the actual font, before wrapping.
+  p.style.whiteSpace = 'pre';
+  const edges = words.map(word => {
+    range.setStart(p.firstChild, word.index);
+    range.setEnd(p.firstChild, word.index + word[0].length);
+    return range.getBoundingClientRect();
+  });
+  p.style.removeProperty('white-space');
+  // Pick line breaks for the entire paragraph, avoiding a lone word at the end.
+  const count = words.length;
+  // Chinese uses a small change in tracking only. Leave mixed-script spaces alone.
+  const {minimum, maximum, spaceWeight} = chinese
+    ? {minimum: -0.021, maximum: 0.026, spaceWeight: 0}
+    : {minimum: -0.007, maximum: 0.018, spaceWeight: 12};
+  const best = [];
+  best[count] = {cost: 0};
+  for (let i = count - 1; i >= 0; i--) {
+    for (let j = i + 1; j <= count; j++) {
+      const end = words[j-1].index + words[j-1][0].length;
+      const natural = edges[j-1].right - edges[i].left;
+      const spare = (width - 1 - natural) / em;
+      const units = end - words[i].index + spaceWeight * (j - i - 1);
+      if (spare < minimum * units && j > i + 1) break;
+      const tracking = Math.max(minimum, Math.min(spare / units, j === count ? 0 : maximum));
+      const short = j === count ? 0 : Math.max(0, spare - tracking * units);
+      const widow = j === count && j - i < (chinese ? 4 : 2) ? 12 : 0;
+      // Prefer a sentence boundary over leaving the next sentence's first character alone.
+      const isolated = chinese && j < count && j - i > 1 && words[j-1][0].length === 1
+        && /[，。！？；：]$/.test(words[j-2][0]);
+      const cost = 1 + (tracking / maximum) ** 2 + 3 * short ** 2
+        + widow + (isolated ? 0.8 : 0) + best[j].cost;
+      if (!best[i] || cost < best[i].cost) best[i] = {cost, j, end, tracking};
+    }
+  }
+  const rows = [];
+  let previousEnd = 0;
+  for (let i = 0; i < count; i = best[i].j) {
+    const {end, tracking} = best[i];
+    const row = document.createElement('span');
+    row.textContent = text.slice(words[i].index, end);
+    row.style.letterSpacing = tracking + 'em';
+    if (spaceWeight) row.style.wordSpacing = spaceWeight * tracking + 'em';
+    if (words[i].index > previousEnd) rows.push(text.slice(previousEnd, words[i].index));
+    previousEnd = end;
+    rows.push(row);
+  }
+  p.replaceChildren(...rows);
+  p.dataset.fitted = key;
+}
+
+function fitOpenIntro() {
+  document.querySelectorAll(
+    '[data-page="home"]:not([hidden]) > h2 + p[data-en], .monitor-intro[open] .monitor-lead > p[data-en]'
+  ).forEach(fitIntro);
+}
+document.addEventListener('toggle', event => {
+  if (event.target.matches('.monitor-intro[open]')) fitOpenIntro();
+}, true);
+let introFrame;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(introFrame);
+  introFrame = requestAnimationFrame(fitOpenIntro);
+});
+
 function showPage() {
   const pages = Array.from(document.querySelectorAll('[data-page]'));
   const active = pages.find(p => p.dataset.page === location.hash.slice(1)) || pages[0];
@@ -301,6 +385,7 @@ function showPage() {
     if ((link.dataset.nav || link.hash.slice(1)) === active.dataset.page) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  if (active.dataset.page === 'home' || active.dataset.page === 'projects') fitOpenIntro();
   document.title = document.querySelector('h1').textContent + ' · ' + active.querySelector('h2').textContent;
 }
 window.addEventListener('hashchange',showPage);

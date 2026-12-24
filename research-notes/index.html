@@ -52,7 +52,7 @@
     .toolbar .language button{min-width:2.1875rem;padding:0 .3125rem}
     html[lang="zh-CN"] .research-status{font:.9375rem/1.65 "Microsoft YaHei",sans-serif}
     html[lang=en] main{line-height:1.75}
-    html[lang=en] main :is(p,blockquote){text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
+    html[lang=en] main p{text-align:justify;text-align-last:left;hyphens:auto;hyphenate-limit-chars:8 3 3}
     html[lang=en] .fields ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3125rem .625rem}
     html[lang=en] .fields li{white-space:normal}
     html[lang=en] .fields li+li:before{content:none}
@@ -61,8 +61,7 @@
     .fields li{white-space:nowrap}
     .fields li+li:before{content:'·';margin:0 1em;color:var(--muted)}
     .signature{margin:2.375rem 0 0;padding:0 0 0 1.1875rem;border-left:2px solid #a4bdb5}
-    .signature blockquote{margin:0;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-wrap:balance}
-    html[lang=en] .signature blockquote{max-width:22em;text-wrap:pretty}
+    .signature blockquote{margin:0;max-width:22em;color:var(--ink);font:italic 1.25rem/1.5 var(--serif);text-align:left;hyphens:manual;text-wrap:balance}
     .signature figcaption{margin-top:.5rem;color:var(--muted);font:.9375rem/1.5 var(--serif)}
     .signature a{color:inherit}
     .research-status{font:italic 1.1875rem/1.65 var(--serif);color:var(--muted);margin-top:1rem}
@@ -82,7 +81,11 @@
     .monitor-intro summary::-webkit-details-marker{display:none}
     .monitor-intro summary::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1rem) rotate(45deg)}
     .monitor-intro[open] summary::after{transform:translateY(.1rem) rotate(225deg)}
-    .monitor-lead{text-align:justify;text-align-last:start;text-wrap:pretty;padding:.65rem 0 .375rem}
+    .monitor-lead{padding:.65rem 0 .375rem}
+    [data-page="home"]>h2+p[data-en],
+    .monitor-intro .monitor-lead>p{text-align:left;text-align-last:auto;hyphens:manual;overflow-wrap:break-word}
+    [data-page="home"]>h2+p[data-en]>span,
+    .monitor-intro .monitor-lead>p>span{display:inline-block;vertical-align:top;max-width:100%}
     .monitor-meta{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.4375rem;line-height:1.5rem}
     .monitor-meta .dates{display:inline-flex;align-items:baseline;gap:.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
     .monitor-meta time{color:inherit;margin:0}
@@ -278,6 +281,7 @@ function initLanguage(onChange = () => {}) {
   return () => apply(document.documentElement.lang === 'en' ? 'en' : 'zh', false);
 }
 
+
 function showPage() {
   const pages = Array.from(document.querySelectorAll('[data-page]'));
   const active = pages.find(p => p.dataset.page === location.hash.slice(1)) || pages[0];
@@ -286,6 +290,7 @@ function showPage() {
     if ((link.dataset.nav || link.hash.slice(1)) === active.dataset.page) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  if (active.dataset.page === 'home' || active.dataset.page === 'projects') fitOpenIntro();
   document.title = document.querySelector('h1').textContent + ' · ' + active.querySelector('h2').textContent;
 }
 window.addEventListener('hashchange',showPage);

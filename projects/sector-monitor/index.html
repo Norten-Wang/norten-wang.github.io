@@ -14,29 +14,91 @@
 .language button:focus-visible{outline:2px solid #b67332;outline-offset:1px}
 @media(max-width:670px){.language button{min-height:44px}}
 
-#aw-figs{--paper:#faf9f5;--sheet:#fffefb;--ink:#15343c;--body:#33484a;--sub:#566a6d;--rule:#cddbd7;--thin:#e0e8e4;--brand:#00675b;--jade:#087e70;--amber:#b45729;--calm:#849da2;--num:"Segoe UI","Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font:14px/1.55 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);margin-inline:auto;width:100%;container-type:inline-size;text-align:start}
+:root{color-scheme:light;--muted:#496477}
+body{background:#f3f6f7;margin:0}
+#aw-figs{
+ --paper:#f3f6f7;--sheet:#fff;--ink:#122e40;--body:#18364a;--sub:#496477;
+ --rule:#d3e1e7;--thin:#e0ebef;--brand:#006b61;--jade:#007f73;--amber:#bd5f33;
+ --calm:#809fae;--accentB:#126cb0;--accentC:#894cb0;--wash:#e2f2ee;--swatch:#005849;
+ --num:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+ --sans:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+ font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);
+ width:100%;container-type:inline-size;text-align:start
+}
+#aw-figs:lang(en){--sans:"Segoe UI","Helvetica Neue",Arial,sans-serif}
 #aw-figs *{box-sizing:border-box}
-#aw-figs .af-wrap{background:var(--paper);padding:0 clamp(24px,4.6cqw,47px) 16px;border-radius:10px;overflow-wrap:break-word}
-#aw-figs button{background:none;border:0;min-height:44px;min-width:0;padding:0;color:var(--brand);font:inherit;line-height:1.3;text-align:inherit}
-#aw-figs button:hover{color:var(--ink)}
-#aw-figs h1,#aw-figs h2,#aw-figs p{margin:0;text-wrap:pretty}
-#aw-figs .af-row{display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap}
-#aw-figs .af-top{min-height:56px;border-bottom:1px solid var(--rule);padding-right:76px}
-#aw-figs .af-home{font:18px/1.3 var(--serif);display:flex;align-items:center;gap:9px}
-#aw-figs .af-project{padding:22px 0 15px;gap:4px 12px;align-items:baseline}
-#aw-figs h1{font:620 26px/1.3 var(--sans);letter-spacing:.01em;color:var(--ink)}
-#aw-figs:lang(en) h1,#aw-figs h1.af-projects{font:normal 30px/1.19 var(--serif);letter-spacing:-.027em}
-#aw-figs .af-updated{font-size:13px;color:var(--sub);white-space:nowrap}
+#aw-figs button,#aw-figs select{font:inherit;cursor:pointer}
+#aw-figs button{background:none;border:0;min-width:0;padding:0;color:var(--brand);text-align:inherit;line-height:1.35}
+#aw-figs :focus-visible{outline:2px solid #b56c17;outline-offset:2px;z-index:3}
+#aw-figs a{text-decoration:none;color:var(--brand)}
+#aw-figs a:hover{text-decoration:underline;text-underline-offset:4px}
+#aw-figs h1,#aw-figs h2,#aw-figs h3,#aw-figs p{margin:0;text-wrap:pretty}
+#aw-figs .af-row{display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
+/* The same dark masthead and two navigation rows as the full monitor. */
+.af-mast,.af-wrap{margin-inline:auto;max-width:1440px;padding-inline:clamp(16px,2vw,32px)}
+.af-top{background:#102f40;border-top:4px solid #338b82;color:white}
+.af-mast{min-height:63px;display:flex;align-items:center;gap:22px}
+#aw-figs h1{font-size:22px;font-weight:700;line-height:1.25}
+.af-updated{font-size:13px;white-space:nowrap;color:#e6f1f6}
+.af-updated time{font-family:var(--num)}
+.af-updated [aria-hidden]{margin-inline:6px}
+.af-utilities{display:flex;align-items:center;gap:17px;margin-left:auto}
+#aw-figs .af-top .language{color:#c9dee6}
+#aw-figs .af-top .language button{color:inherit;text-align:center;min-width:39px}
+#aw-figs .af-top .language [aria-pressed=true]{font-weight:700;color:white}
+#aw-figs .af-top .language span{color:#90b3bc}
+#aw-figs .af-home{color:white;border:1px solid #5f808a;border-radius:6px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;padding:0 11px;min-height:35px;white-space:nowrap}
+#aw-figs .af-home:hover{background:#1f4457;text-decoration:none}
+.af-tabs,.af-subnav{display:flex;align-items:center;gap:8px}
+.af-tabs{margin-top:12px}
+.af-navtitle{font-size:13px;color:var(--sub);width:60px}
+#aw-figs .af-tabs button,#aw-figs .af-subnav button,#aw-figs .af-jump,#aw-figs .af-arrows button,#aw-figs .af-method-btn{
+ display:inline-flex;align-items:center;justify-content:center;position:relative;
+ background:white;color:#234459;border:1px solid #bfced5;border-radius:7px;
+ box-shadow:0 1px 2px #2344590a;gap:8px;padding:7px clamp(12px,1.5vw,24px);text-align:center
+}
+#aw-figs .af-tabs button{font-weight:600;font-size:15px;min-height:43px}
+.af-tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#aw-figs .af-tabs [aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:white;box-shadow:0 2px 3px #00413b16}
+.af-subnav{gap:0;margin-top:9px}
+.af-subnav .af-navtitle{margin-right:8px}
+#aw-figs .af-subnav button{min-height:36px;padding:6px 19px;border-radius:0;margin-left:-1px;border-color:#c7d7dc}
+#aw-figs .af-subnav button:first-of-type{border-radius:7px 0 0 7px;margin-left:0}
+#aw-figs .af-subnav button:last-child{border-radius:0 7px 7px 0}
+#aw-figs .af-subnav [aria-pressed=true]{background:#dff1ed;color:#00564c;font-weight:600;border-color:#5b9d94;z-index:1}
+.af-subnav [aria-pressed=true]:before{content:"";width:8px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+@media(hover:hover){
+ #aw-figs :is(.af-tabs,.af-subnav,.af-bottom,.af-detail-head) button:not([aria-pressed=true]):hover{border-color:#34847c;color:var(--brand);background:#f4fcfa;z-index:2}
+}
+#aw-figs .af-context{margin:19px 0 12px}
+.af-context>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#aw-figs h2{font-weight:700;font-size:21px;line-height:1.4}
+#aw-figs h3{font-weight:650;font-size:17px;line-height:1.45}
+.af-badge{display:inline-block;color:#145b5e;background:#deefed;font-size:12px;border-radius:5px;padding:3px 9px}
+.af-period{color:var(--sub);font-size:13px}
+.af-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px}
+.af-card{min-width:0;border:1px solid var(--rule);background:white;border-radius:11px;padding:17px 19px 13px}
+#aw-figs .af-pick{max-width:100%;min-width:0;min-height:34px;border:1px solid #c6d9e0;border-radius:6px;background:#fff;padding:5px 8px;color:var(--body);font-size:14px}
+.af-detail{display:flex;flex-direction:column}
+#aw-figs .af-detail-head .af-pick{font-size:17px;color:var(--ink);font-weight:650}
+#aw-figs .af-jump,#aw-figs .af-method-btn,#aw-figs .af-arrows button{border-color:#c6d9e0;border-radius:6px;min-height:34px;padding:4px 10px;gap:6px;color:var(--brand);font-size:13px}
+#aw-figs .af-jump span,.af-sign{font:18px/1 var(--num)}
+.af-stats{display:flex;background:#f3f8f8;border-radius:8px;margin:14px 0;padding:12px 0}
+.af-stats>div{flex:1 1 0;color:var(--sub);font-size:12px;padding:2px 14px}
+.af-stats>div+div{border-left:1px solid #d7e6e8}
+.af-stats b{display:block;font:650 22px/1.35 var(--num);color:var(--ink);margin-top:4px}
+#aw-figs .af-detail h3{font-size:14px;font-weight:600}
+#aw-figs .af-roeline{margin:12px 0 9px}
+#aw-figs .af-read{display:flex;gap:6px 14px;align-items:baseline;color:var(--body);margin-top:12px;background:#e4f2f1;border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.8}
+.af-read strong{color:var(--brand);flex:none;font-weight:650}
+.af-bottom{margin:12px 0;color:var(--sub)}
+.af-arrows{display:flex;align-items:center;gap:10px;font:13px var(--num)}
+#aw-figs .af-arrows button{font:18px/1 var(--num);min-width:36px}
+.af-note{padding:13px 16px;border:1px solid var(--rule);border-radius:8px;background:white;color:var(--sub);line-height:1.9;font-size:13px}
+#aw-figs .af-selection{color:var(--sub);margin:15px 0 10px;font-size:14px;line-height:1.65}
+.af-foot{border-top:1px solid var(--rule);font-size:13px;color:var(--sub);padding:8px 0 16px}
+.af-foot a{display:inline-flex;align-items:center;min-height:36px}
 #aw-figs time{font-family:var(--num);margin-left:4px}
-#aw-figs .af-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule);margin-bottom:18px}
-#aw-figs .af-tabs button{position:relative;color:var(--sub);text-align:center;padding:7px 0 10px;font-size:15px}
-#aw-figs .af-tabs [aria-pressed=true]{color:var(--brand);font-weight:620}
-#aw-figs .af-tabs button:hover{color:var(--brand)}
-#aw-figs .af-tabs [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:10%;right:10%;height:3px;background:var(--brand)}
-#aw-figs .af-card{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px 25px 15px}
-#aw-figs .af-fig-top{align-items:baseline;gap:4px 12px}
-#aw-figs h2{font:610 21px/1.4 var(--sans);letter-spacing:-.01em;color:var(--ink)}
-#aw-figs .af-period{color:var(--sub);font-size:13px}
 #aw-figs .af-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 21px;margin:13px 0 5px;font-size:13px;color:var(--sub);min-height:26px}
 #aw-figs .af-legend>span{display:inline-flex;gap:7px;align-items:center}
 #aw-figs .af-legend .af-inspect{margin-left:auto;color:var(--sub);font:13px var(--num);align-self:center}
@@ -44,20 +106,8 @@
 #aw-figs .af-graphic{height:clamp(234px,30cqw,266px);position:relative;min-width:0}
 #aw-figs .af-graphic svg{width:100%;height:100%;display:block;overflow:visible}
 #aw-figs .af-graphic svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
-#aw-figs .af-read{display:flex;align-items:baseline;gap:6px 15px;border-top:1px solid var(--thin);padding-top:12px;margin-top:10px;color:var(--body);line-height:1.8;font-size:14px;text-wrap:pretty}
-#aw-figs .af-read strong{font-weight:610;color:var(--brand);flex:none}
-#aw-figs .af-bottom{margin:3px 0 8px;position:relative;color:var(--sub);font-size:13px}
-#aw-figs .af-bottom>button{display:flex;align-items:center;gap:10px}
-#aw-figs .af-sign{color:var(--brand);font:20px/1 var(--num)}
-#aw-figs .af-arrows{display:flex;align-items:center;gap:6px}
-#aw-figs .af-arrows button{min-width:44px;text-align:center;font:20px/1 var(--serif)}
-#aw-figs .af-arrows span{font:13px var(--num)}
-#aw-figs .af-note{margin:0 0 18px;padding:0 0 0 14px;border-left:2px solid var(--rule);font-size:13px;line-height:1.85;color:var(--sub)}
-#aw-figs .af-foot{border-top:1px solid var(--rule);padding-top:13px;color:var(--sub);font-size:12px;gap:5px}
-#aw-figs .af-foot span:first-child{font:15px/1.4 var(--serif)}
 #aw-figs .af-thermal{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub);margin-top:14px}
 #aw-figs .af-scale{height:9px;width:84px;background:linear-gradient(90deg,color-mix(in srgb,var(--jade) 6%,var(--sheet)),color-mix(in srgb,var(--jade) 88%,var(--sheet)));border-radius:1px}
-#aw-figs .af-pick{color:var(--brand);font:inherit;font-weight:600;border:0;background:var(--sheet);padding:0 3px 0 0;max-width:100%;height:44px}
 #aw-figs .af-roeline{display:flex;gap:3px 17px;flex-wrap:wrap;align-items:center;margin:5px 0;color:var(--sub);font-size:14px}
 #aw-figs .af-roeline b{font-size:16px;color:var(--ink);font-weight:600}
 #aw-figs .af-drivers{display:grid;grid-template-columns:max-content 1fr auto;gap:0 16px;align-items:center;font-size:13px;margin:3px 0 14px}
@@ -66,64 +116,25 @@
 #aw-figs .af-driver>span{height:18px;position:absolute;border-radius:1px}
 #aw-figs .af-fig-num{text-align:right;font:550 14px var(--num)}
 @container (max-width:690px){
- #aw-figs .af-wrap{padding:0 19px 14px}
- #aw-figs .af-project{padding:18px 0 12px}
- #aw-figs h1{font-size:23px}
- #aw-figs:lang(en) h1{font-size:25px}
- #aw-figs .af-tabs button{font-size:14px}
- #aw-figs .af-card{padding:16px 16px 13px}
- #aw-figs h2{font-size:19px}
- #aw-figs .af-read{font-size:13.5px}
  #aw-figs .af-legend{gap:7px 13px}
 }
 @container (max-width:510px){
- #aw-figs .af-wrap{padding:0 13px 13px}
- #aw-figs .af-top{padding-right:58px;min-height:52px}
- #aw-figs h1{font-size:21px}
- #aw-figs:lang(en) h1{font-size:23px}
- #aw-figs .af-updated{font-size:12px}
- #aw-figs .af-tabs{margin-bottom:13px}
- #aw-figs .af-tabs button{font-size:13px}
- #aw-figs:lang(en) .af-tabs button{font-size:12px}
- #aw-figs .af-fig-top{display:grid;gap:4px}
- #aw-figs .af-card{padding:15px 12px 13px}
- #aw-figs h2{font-size:17px}
- #aw-figs .af-period{font-size:12px}
  #aw-figs .af-legend{font-size:12px;margin-top:10px;gap:6px 14px}
  #aw-figs .af-legend>span{gap:5px}
  #aw-figs .af-legend b{font-size:14px}
  #aw-figs .af-legend .af-inspect{display:none}
  #aw-figs .af-graphic{height:228px}
- #aw-figs .af-read{display:block;font-size:13px;line-height:1.85;margin-top:6px}
- #aw-figs .af-read strong{margin-right:9px}
- #aw-figs .af-foot{font-size:11px}
- #aw-figs .af-foot span:first-child{font-size:13px}
  #aw-figs .af-drivers{font-size:12px;gap:0 8px;grid-template-columns:minmax(75px,30%) 1fr auto}
  #aw-figs .af-fig-num{font-size:13px}
  #aw-figs .af-roeline{font-size:13px;gap:3px 10px}
  #aw-figs .af-roeline b{font-size:14px}
- #aw-figs .af-pick{font-size:16px}
 }
 @container (max-width:360px){
- #aw-figs .af-wrap{padding:0 10px 12px}
- #aw-figs .af-top{padding-right:40px}
- #aw-figs .af-tabs button{font-size:12px}
- #aw-figs .af-card{padding:14px 10px 12px}
  #aw-figs .af-legend b{font-size:13px}
  #aw-figs .af-legend{gap:5px 9px}
  #aw-figs .af-roeline{font-size:12px}
  #aw-figs .af-drivers{grid-template-columns:32% 1fr auto;font-size:11.5px}
 }
-#aw-figs{--accentB:#3e69a1;--accentC:#91649d;--wash:color-mix(in srgb,var(--brand) 9%,var(--sheet));--swatch:#005849}
-#aw-figs .af-project{padding-bottom:6px}
-#aw-figs .af-selection{line-height:1.65;margin:0 0 13px;display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;font-size:13px;color:var(--sub);text-wrap:pretty}
-#aw-figs .af-selection strong{color:var(--brand);font-weight:600;font-size:14px}
-#aw-figs .af-tabs{margin-bottom:0}
-#aw-figs .af-subnav{display:flex;gap:9px;padding:8px 0;align-items:center;flex-wrap:wrap}
-#aw-figs .af-subnav button{color:var(--sub);font-size:13px;white-space:nowrap;text-align:center}
-#aw-figs .af-subnav button span{display:block;line-height:29px;padding:0 12px;border-radius:4px}
-#aw-figs .af-subnav button[aria-pressed=true] span{background:var(--wash);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 20%,transparent);color:var(--brand);font-weight:600}
-#aw-figs .af-subnav button:hover{color:var(--brand)}
 #aw-figs .af-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font:14px/1.35 var(--num);color:var(--body);font-variant-numeric:tabular-nums;margin:12px 0 6px}
 #aw-figs .af-tbl th,#aw-figs .af-tbl td{font-weight:400;padding:7px 5px;text-align:right;vertical-align:middle}
 #aw-figs .af-tbl tr> :first-child{text-align:left;padding-left:0;font-family:var(--sans)}
@@ -136,6 +147,7 @@
 #aw-figs .af-tbl tr.af-tr td,#aw-figs .af-tbl tr.af-tr th{padding-top:0;padding-bottom:0}
 #aw-figs .af-tbl tbody button{text-align:left;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:3px;width:100%;font-weight:500;min-height:39px}
 #aw-figs .af-tbl tbody button span{color:var(--brand);font-size:16px}
+.af-tr{cursor:pointer}
 #aw-figs .af-tbl tbody tr.af-tr:hover{background:color-mix(in srgb,var(--wash) 70%,transparent)}
 #aw-figs .af-tbl .af-bipolar{text-align:center;font-size:11.5px}
 #aw-figs .af-bipolar>div{display:flex;justify-content:space-between;gap:3px;align-items:center}
@@ -163,8 +175,6 @@
 #aw-figs .af-grid-two b.af-bold{background:var(--brand);color:var(--sheet)}
 #aw-figs .af-tbl .af-legend-text{font-size:12px}
 #aw-figs .af-roeline{font-size:13px;gap:5px 15px}
-#aw-figs .af-read{margin-top:10px}
-#aw-figs .af-foot span:last-child{font-family:var(--serif);font-size:14px;letter-spacing:.01em}
 #aw-figs .af-legend .af-inspect{font-size:12px}
 #aw-figs .af-tbl .af-scopelabel{white-space:nowrap}
 @media(pointer:coarse){#aw-figs .af-tbl tbody button,#aw-figs .af-tbl .af-driver{min-height:44px}}
@@ -173,13 +183,8 @@
  #aw-figs .af-tbl .af-name{width:37%}
  #aw-figs .af-tbl .af-spread{width:19%}
  #aw-figs .af-tbl{font-size:13px}
- #aw-figs .af-subnav{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px;padding:5px 0}
- #aw-figs .af-subnav button span{padding:0 3px}
  #aw-figs .af-tbl tbody button{font-size:13px}
  #aw-figs .af-tbl .af-bipolar{font-size:11px}
- #aw-figs .af-card{padding:14px 14px 12px}
- #aw-figs .af-selection{font-size:12px;line-height:1.6;margin-bottom:9px}
- #aw-figs .af-selection strong{font-size:13px}
  #aw-figs .af-grid-two>span{font-size:12px}
  #aw-figs .af-tbl tbody button{min-height:44px}
  #aw-figs .af-tbl .af-driver{height:44px}
@@ -188,7 +193,6 @@
  #aw-figs .af-legend{font-size:12px;gap:5px 10px}
  #aw-figs .af-legend b{font-size:12px}
  #aw-figs .af-legend .af-inspect{display:none}
- #aw-figs .af-card{padding:13px 11px 11px}
  #aw-figs .af-rank{border-spacing:2px;width:calc(100% + 4px);margin:5px -2px}
  #aw-figs .af-tbl.af-rank td{padding:2px;font-size:12px}
  #aw-figs .af-tbl .af-driver{height:40px}
@@ -198,10 +202,7 @@
  #aw-figs .af-tbl .af-spread{width:19%}
  #aw-figs .af-rank th:first-child{width:34%}
  #aw-figs .af-rank tr.af-tr th button{min-height:40px;font-size:12px}
- #aw-figs .af-subnav button{font-size:12px}
- #aw-figs .af-project{padding-top:13px}
  #aw-figs .af-tbl tbody button{font-size:12px}
- #aw-figs .af-foot span:last-child{font-size:12px}
  #aw-figs .af-roeline{gap:5px 12px;font-size:12px}
  #aw-figs .af-roeline b{font-size:13px}
  #aw-figs .af-tall tbody td,#aw-figs .af-tall tbody th{padding-block:14px}
@@ -220,57 +221,192 @@
  #aw-figs .af-tbl tbody button{overflow-wrap:anywhere}
  #aw-figs .af-tbl th,#aw-figs .af-tbl td{padding-inline:2px}
 }
-:root{color-scheme:light;--muted:#566a6d}
-body{background:#faf9f5;margin:0}
-#aw-figs{max-width:1050px}
-#aw-figs button,#aw-figs select{cursor:pointer}
-#aw-figs a{color:var(--brand);text-decoration:none}
-#aw-figs a:hover{text-decoration:underline;text-underline-offset:4px}
-#aw-figs .af-top{padding-right:0}
-#aw-figs .af-foot{padding-bottom:8px}
-#aw-figs .af-foot a{display:inline-flex;align-items:center;color:var(--sub);min-height:40px}
-#aw-figs .af-top .language button{min-width:44px;font:inherit;text-align:center;color:var(--sub)}
-#aw-figs .af-top .language [aria-pressed=true]{color:var(--brand);font-weight:650}
 #aw-figs .af-rank th button{overflow-wrap:anywhere}
 #aw-figs .af-graphic{touch-action:pan-y}
 #aw-figs .af-gap{background:var(--thin);color:var(--sub)}
-#aw-figs .af-subnav button span{white-space:normal;line-height:1.3;padding-block:7px}
-#aw-figs .af-subnav button{overflow-wrap:anywhere}
-#aw-figs .af-fig-top{align-items:start}
-#aw-figs .af-roeline .af-pick{font-size:16px}
 @media (pointer:coarse){#aw-figs .af-tbl.af-rank th button{min-height:44px}}
 @container(max-width:490px){
  #aw-figs .af-legend .af-inspect{display:inline-flex}
  #aw-figs .af-tbl td,#aw-figs .af-tbl th{overflow-wrap:anywhere}
+}
+
+#aw-figs .af-pos{color:#007669}
+#aw-figs .af-neg{color:#b34e24}
+#aw-figs .af-tbl thead th{font-weight:600;color:#324f64;border-color:#bfd2dc}
+#aw-figs .af-tbl .af-name{padding-left:6px}
+#aw-figs .af-tbl tbody button{padding-left:6px;color:#244359}
+#aw-figs .af-tbl button[aria-pressed=true]{background:var(--wash);box-shadow:inset 3px 0 var(--brand);color:var(--brand);font-weight:650}
+#aw-figs .af-tbl:not(.af-rank) tr:has([aria-pressed=true]){background:var(--wash)}
+#aw-figs .af-tbl .af-driver>span{height:12px}
+#aw-figs .af-tbl .af-num.af-pos{color:#007669}
+#aw-figs .af-tbl .af-num.af-neg{color:#b34e24}
+#aw-figs .af-pair .af-bipolar div span:not(:nth-child(2)){display:none}
+#aw-figs .af-pair .af-bipolar div{justify-content:center}
+#aw-figs .af-pair .af-tbl:not(.af-rank) th.af-name{width:30%}
+#aw-figs .af-pair .af-tbl .af-spread{width:14%}
+#aw-figs .af-pair .af-tbl{font-size:13px}
+#aw-figs .af-pair .af-tbl .af-col{width:14%}
+#aw-figs .af-pair .af-tbl tbody button{font-size:13px;min-height:42px}
+#aw-figs .af-pair .af-rank tbody button{min-height:33px}
+#aw-figs .af-pair .af-rank th:first-child{width:34%}
+#aw-figs .af-pair .af-graphic{height:210px;flex:1}
+#aw-figs .af-pair .af-legend{gap:6px 14px;font-size:12px}
+#aw-figs .af-pair .af-legend b{font-size:13px}
+#aw-figs .af-graphic{height:clamp(248px,30cqw,325px)}
+@container(max-width:1130px){
+ #aw-figs .af-pair .af-tbl th,#aw-figs .af-pair .af-tbl td{padding-inline:3px}
+ #aw-figs .af-pair .af-tbl tbody button{font-size:12px;overflow-wrap:normal}
+ #aw-figs .af-pair .af-card{padding-inline:13px}
+ .af-stats>div{padding-inline:10px}
+}
+@container(max-width:900px){
+ .af-mast{gap:14px}
+ #aw-figs h1{font-size:20px}
+ .af-utilities{gap:8px}
+ .af-navtitle{display:none}
+ .af-tabs,.af-subnav{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+ .af-tabs{margin-top:10px;gap:6px}
+ .af-subnav{margin-top:7px}
+ #aw-figs :is(.af-tabs,.af-subnav) button{font-size:14px;padding:7px 0;min-height:40px;gap:5px}
+}
+@container(max-width:790px){
+ .af-mast{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding-block:7px 9px}
+ .af-utilities{display:contents}
+ .af-mast .language{grid-area:1/2;justify-self:end}
+ #aw-figs .af-home{grid-area:2/2;justify-self:end;min-height:30px}
+ .af-updated{grid-area:2/1}
+ .af-wrap,.af-mast{padding-inline:12px}
+ #aw-figs .af-context{margin:15px 0 10px;gap:4px 12px}
+ #aw-figs h2{font-size:19px}
+ #aw-figs h3{font-size:16px}
+ .af-card{padding:14px;border-radius:10px}
+ #aw-figs .af-read{font-size:13px;padding:10px 12px;gap:9px}
+}
+@container(max-width:595px){
+ .af-wrap,.af-mast{padding-inline:10px}
+ .af-mast{gap:0 4px;padding-block:2px 8px}
+ #aw-figs .af-top .language button{min-width:34px;min-height:39px}
+ #aw-figs .af-home{min-height:30px;font-size:12px;padding-inline:8px}
+ #aw-figs h1{font-size:19px}
+ #aw-figs:lang(en) h1{font-size:clamp(14px,4.55cqw,19px);letter-spacing:-.02em}
+ .af-updated{font-size:12px}
+ .af-tabs{gap:4px}
+ #aw-figs .af-tabs button{flex-direction:column;gap:3px;font-size:clamp(12px,3.32cqw,14px);min-height:53px;padding:6px 0}
+ #aw-figs .af-subnav button{font-size:clamp(12px,3.32cqw,14px);gap:4px;min-height:40px}
+ .af-tabs svg{width:17px;height:17px}
+ #aw-figs .af-context{display:grid;gap:4px}
+ #aw-figs h2{font-size:18px}
+ .af-period{font-size:12px}
+ .af-badge{padding:2px 7px}
+ .af-card{padding:13px 11px 10px}
+ #aw-figs .af-read{display:block;margin-top:10px}
+ .af-read strong{margin-right:9px}
+ #aw-figs .af-graphic{height:230px}
+ #aw-figs .af-roeline .af-pick{font-size:16px}
+ #aw-figs .af-method-btn,#aw-figs .af-arrows button{min-height:40px}
+ #aw-figs .af-tbl .af-name,#aw-figs .af-tbl tbody button{padding-left:0}
+ .af-bottom{margin-block:10px}
+ .af-foot{font-size:12px}
+ #aw-figs .af-legend{gap:5px 11px}
+ .af-note{font-size:13px;padding:10px 12px}
+}
+@container(max-width:365px){
+ .af-tabs{gap:3px}
+ .af-subnav [aria-pressed=true]:before{display:none}
  #aw-figs .af-subnav button{font-size:12px}
- #aw-figs:lang(en) .af-subnav button{font-size:11.5px}
- #aw-figs .af-foot{font-size:12px}
+ #aw-figs .af-top .language button{min-width:30px;padding-inline:2px}
+ #aw-figs:lang(en) .af-tabs button{font-size:11.5px}
+ .af-card{padding-inline:9px}
+ #aw-figs .af-tbl.af-rank th button{gap:1px}
+ .af-updated [aria-hidden]{margin-inline:3px}
+}
+
+/* Shared comparisons for breadth, sector profitability and drawdowns. */
+.af-linked-pair{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.af-list,.af-linked-detail{display:flex;flex-direction:column}
+#aw-figs .af-linked-detail .af-detail-head{min-width:0}
+#aw-figs .af-linked-detail .af-pick{width:auto;max-width:100%;text-overflow:ellipsis}
+#aw-figs .af-hint{font-size:12px;line-height:1.65;color:var(--sub);margin-top:10px}
+#aw-figs .af-list .af-hint{padding-top:12px;margin-top:auto}
+#aw-figs .af-linked-pair .af-graphic{min-height:193px;height:auto;flex:1 0 195px}
+#aw-figs .af-choose{cursor:pointer}
+#aw-figs .af-legend .af-emphasis{font-weight:600;color:var(--ink);box-shadow:0 2px 0 #87bdb4}
+#aw-figs .af-tbl.af-linked tr> :first-child{width:36%;padding-left:4px}
+#aw-figs .af-linked tr> :last-child{padding-right:6px}
+#aw-figs .af-tbl.af-linked tbody button{min-height:41px;overflow-wrap:normal;line-height:1.25}
+#aw-figs .af-linked .af-grouprow th{padding:5px 7px;font-size:12px;color:#446575;background:#f1f6f7;font-weight:600}
+#aw-figs .af-tbl.af-linked tr.af-tr>th{padding-left:0}
+#aw-figs .af-tbl.af-list-breadth tr> :first-child{width:32%}
+#aw-figs .af-tbl.af-list-breadth tbody button{min-height:48px}
+#aw-figs .af-tbl.af-list-risk tbody button{min-height:34px}
+#aw-figs .af-tbl.af-list-sector tbody button{min-height:46px}
+#aw-figs .af-tbl.af-list-sector tr> :nth-child(2){width:15%}
+#aw-figs .af-tbl.af-list-sector tr> :nth-child(3){width:30%;text-align:center}
+#aw-figs .af-tbl.af-list-period tr> :first-child{width:28%}
+#aw-figs .af-tbl.af-list-cell tr> :first-child{width:61%}
+#aw-figs .af-tbl.af-list-cell tbody button{min-height:68px}
+#aw-figs .af-linked-detail .af-grid-two{margin-bottom:5px;flex:1}
+#aw-figs .af-grid-two .af-cell{background:#eaf4f3;color:var(--brand);border:1px solid #d4e5e4;min-height:64px;font:600 24px/1 var(--num);text-align:center;border-radius:5px}
+#aw-figs .af-grid-two .af-cell:hover{border-color:var(--brand)}
+#aw-figs .af-grid-two .af-cell[aria-pressed=true]{color:white;background:var(--brand);border-color:var(--brand)}
+#aw-figs .af-linked-detail .af-drivers{margin:10px 0 0;flex:1}
+#aw-figs .af-linked-detail .af-driver{height:100%;min-height:35px}
+.af-spark{display:block;width:100%;height:24px;fill:var(--jade)}
+.af-spark polyline{stroke:var(--jade);stroke-width:1.6;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#aw-figs .af-mobile-list{margin-top:10px;padding-block:0}
+.af-mobile-list summary{color:var(--brand);cursor:pointer;font-weight:600;line-height:1.4;padding:13px 0}
+#aw-figs .af-mobile-list[open]{padding-bottom:12px}
+#aw-figs .af-mobile-list .af-tbl{margin-top:0}
+@container(max-width:1130px){
+ #aw-figs .af-linked .af-grouprow th{font-size:11.5px}
+ #aw-figs .af-linked thead th{font-size:11.5px}
+}
+@container(max-width:600px){
+ #aw-figs .af-linked-detail .af-pick{font-size:16px;width:100%;min-height:39px}
+ #aw-figs .af-linked-detail h3{font-size:14px}
+ #aw-figs .af-linked-detail .af-stats{padding:9px 0;margin:12px 0}
+ #aw-figs .af-linked-detail .af-stats>div{padding:1px 8px;font-size:11.5px}
+ #aw-figs .af-linked-detail .af-stats b{font-size:clamp(15px,4.6cqw,19px)}
+ #aw-figs .af-mobile-list .af-tbl.af-linked tbody button{min-height:44px}
+ #aw-figs .af-tbl.af-list-breadth tr> :last-child{display:none}
+ #aw-figs .af-tbl.af-list-breadth tr> :first-child{width:36%}
+ #aw-figs .af-tbl.af-list-sector tr> :nth-child(2){width:18%}
+ #aw-figs .af-tbl.af-list-sector tr> :nth-child(3){width:24%}
+ #aw-figs .af-tbl.af-linked tr> :last-child{padding-right:2px}
+ #aw-figs .af-linked .af-grouprow th{font-size:11.5px}
+ #aw-figs .af-linked tbody button{font-size:12px}
+ #aw-figs .af-linked-detail .af-drivers{grid-template-columns:29% 1fr auto}
+}
+@container(max-width:370px){
+ #aw-figs .af-tbl.af-linked{font-size:11.5px}
+ #aw-figs .af-mobile-list .af-tbl.af-linked tbody button{font-size:11.5px;overflow-wrap:anywhere;padding-left:3px}
+ #aw-figs .af-linked-detail .af-stats>div{padding-inline:5px}
+ #aw-figs .af-linked-detail .af-stats b{font-size:15px}
 }
 
   </style>
 </head>
 <body>
   <main id="aw-figs" data-view="research-charts">
-    <div class="af-wrap">
-      <header class="af-row af-top">
-        <a class="af-home" href="../index.html" data-site-link lang="en">← Projects</a>
-        <div class="language" role="group" aria-label="语言" data-label-en="Language">
+    <header class="af-top">
+      <div class="af-mast">
+        <h1 data-en="China A-Share Market Monitor">A股市场观察</h1>
+        <div class="af-updated"><span data-en="As of">本期截至</span> <time datetime="2026-12-25">2026-12-25</time> <span aria-hidden="true">·</span> <span data-en="Beijing time">北京时间</span></div>
+        <div class="af-utilities">
+          <div class="language" role="group" aria-label="语言" data-label-en="Language">
   <button type="button" lang="zh-CN" data-lang="zh" aria-label="中文" aria-pressed="true">中文</button>
   <span aria-hidden="true">/</span>
   <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
 
-      </header>
-      <div class="af-row af-project">
-        <h1 data-en="China A-Share Market Monitor">A股市场观察</h1>
-        <div class="af-updated"><span data-en="Dashboard updated">看板更新于</span> <time datetime="2026-12-25">2026-12-25</time></div>
+          <a class="af-home" href="../index.html" data-site-link lang="en">← Projects</a>
+        </div>
       </div>
-      <div class="af-selection">
-        <strong data-en="Selected Research Charts">研究图表选摘</strong>
-        <span data-en="These charts present selected findings from the full dashboard. Each uses actual data for the period shown.">本页选取完整看板中的部分研究结果，依据真实数据重绘。各图标明相应观察期。</span>
-      </div>
+    </header>
+    <div class="af-wrap">
       <div id="research-views"></div>
       <noscript>请启用浏览器的 JavaScript 查看图表。 Please enable JavaScript to view the charts.</noscript>
+      <p class="af-selection" data-en="These charts present selected findings from the full dashboard using actual data for the periods shown.">本页选取完整看板中的部分研究结果，依据真实数据重绘。各图标明相应观察期。</p>
       <footer class="af-row af-foot">
         <span>© 2026 Adrian Wang</span>
         <a href="../../index.html#rights" data-site-link lang="en">Citation &amp; Permissions</a>
@@ -356,7 +492,7 @@ function initLanguage(onChange = () => {}) {
  'use strict';
  const app=document.getElementById('research-views');
  const D=JSON.parse(document.getElementById('selected-data').textContent);
- const state={idx:4,tabs:[0,0,0,0,0],factor:0,sector:0,topic:0,en:false,method:false};
+ const state={idx:4,tabs:[0,0,0,0,0],factor:0,sector:0,topic:0,breadth:0,risk:3,period:D.qcount.length-1,cell:0,en:false,method:false};
  const sectorNames=D.attr.map(r=>r[4]);
  const shortDate=iso=>iso.slice(5).replace('-','/');
  const dates=D.days.map(shortDate),newsDates=D.newsDays.map(shortDate);
@@ -411,14 +547,14 @@ function initLanguage(onChange = () => {}) {
  function span(v,left){
    return '<div class="af-driver"><i style="left:'+left+'%"></i><span style="left:'+(left+Math.min(0,v))+'%;width:'+Math.abs(v)+'%;background:'+col(v)+'"></span></div>';
  }
- const linked=(k,t)=>btn(k,t+'<span aria-hidden="true">›</span>');
+ const linked=(k,t)=>btn(k,t+'<span aria-hidden="true">›</span>','',split()?active(k==='factor'+state.factor||k==='topic'+state.topic):'');
  const td=(n,c='')=>'<td class="'+c+'">'+n+'</td>';
  const table=(heads,body,c='')=>'<table class="af-tbl '+c+'"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
  function factorsTable(){
    const sorted=D.factors.map((d,i)=>[i,last(d.history)]).sort((a,b)=>b[1]-a[1]);
    const limit=Math.max(10,Math.ceil(Math.max(...sorted.map(r=>Math.abs(r[1])))/5)*5);
    return '<table class="af-tbl"><thead><tr><th class="af-name">'+T('因子','Factor')+'</th><th class="af-col">'+T('低组 Q1','Low Q1')+'</th><th class="af-col">'+T('高组 Q5','High Q5')+'</th><th class="af-bipolar"><div><span>−'+limit+'</span><span>Q5 − Q1</span><span>+'+limit+'</span></div></th><th class="af-spread">'+T('百分点','pp')+'</th></tr></thead><tbody>'+
-   sorted.map(([i,v])=>'<tr class="af-tr"><th scope="row">'+linked('factor'+i,L(factors[i]))+'</th>'+td(pct(D.factors[i].groups[0]),'af-col')+td(pct(D.factors[i].groups[4]),'af-col')+td(span(v*50/limit,50))+td(sign(v),'af-num')+'</tr>').join('')+'</tbody></table>';
+   sorted.map(([i,v])=>'<tr class="af-tr"><th scope="row">'+linked('factor'+i,L(factors[i]))+'</th>'+td(pct(D.factors[i].groups[0]),'af-col '+tone(D.factors[i].groups[0]))+td(pct(D.factors[i].groups[4]),'af-col '+tone(D.factors[i].groups[4]))+td(span(v*50/limit,50))+td(sign(v),'af-num '+tone(v))+'</tr>').join('')+'</tbody></table>';
  }
  function rankMap(){
    const rows=D.topics.map((a,i)=>'<tr class="af-tr"><th scope="row">'+linked('topic'+i,L(topics[i]))+'</th>'+a.map(q=>{
@@ -431,12 +567,7 @@ function initLanguage(onChange = () => {}) {
  }
  function drivers(){
    const row=D.attr[state.sector],values=row[3],hi=Math.max(...values,1e-10),lo=Math.min(...values,0);
-   const selS=sel('sector',D.attr.map((x,i)=>T(x[0],sectorNames[i])),state.sector,T('行业','Sector'));
-   return tool(selS,'<span>'+row[1]+T(' 家可比公司',' companies')+'</span>'+info(T('合计','Net'),sign(row[2])+pp()))+'<div class="af-drivers">'+values.map((x,i)=>'<span>'+L(labels[i])+'</span>'+span(x*100/(hi-lo),-100*lo/(hi-lo))+'<span class="af-fig-num">'+esc(x)+'</span>').join('')+'</div>';
- }
- function combo(){
-   const d=D.diffusion;
-   return '<div class="af-grid-two"><span>'+T('行业数','Sectors')+'</span><span>'+T('改善公司过半','Majority improved')+'</span><span>'+T('改善公司未过半','Half or fewer improved')+'</span><span>'+T('行业 ROE 上升','Sector ROE rose')+'</span><b class="af-bold">'+d[1][1]+'</b><b>'+d[1][0]+'</b><span>'+T('行业 ROE 未上升','Sector ROE flat or down')+'</span><b>'+d[0][1]+'</b><b>'+d[0][0]+'</b></div>';
+   return '<div class="af-drivers">'+values.map((x,i)=>'<span>'+L(labels[i])+'</span>'+span(x*100/(hi-lo),-100*lo/(hi-lo))+'<span class="af-fig-num">'+esc(x)+'</span>').join('')+'</div>';
  }
  function metricRows(headers,rows){
    return table(headers,rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map((v,i)=>td(v,i===r.length-2?'af-num':'')).join('')+'</tr>').join(''),'af-tall');
@@ -456,14 +587,14 @@ function initLanguage(onChange = () => {}) {
    const avg=T('沪深京 A 股。各条均线使用对应数量的有效交易记录，复权收盘价严格高于均线才计入。各期限的合格样本数可能不同。','For Shanghai, Shenzhen and Beijing A-shares, count adjusted closes strictly above the average of the required number of valid trading observations. Eligible samples vary by horizon.');
    if(n===0)return heading(T('上涨个股占比与中期趋势','Weekly gains and the 60-day average'),date12(),
     graphics(dates,[D.up,D.ma[1]],[T('周上涨个股','Weekly gainers'),T('站上 60 日均线','Above 60-day MA')],{type:'combo'}),
-    T('上涨股占比较上一交易周'+gapText(diff(D.up))+'，站上 60 日均线的比例'+gapText(diff(D.ma[1]))+'。','The share of gainers '+gapText(diff(D.up))+'. The share above the 60-day average '+gapText(diff(D.ma[1]))+'.'),
+    '',
     avg+T('周涨幅按相邻两个交易周末的复权收盘价计算。两项有效样本分别为 '+fmtN(D.sample[0])+' 只和 '+fmtN(D.sample[1])+' 只。',' Weekly returns compare consecutive trading weeks. The two sample sizes are '+fmtN(D.sample[0])+' and '+fmtN(D.sample[1])+'.'));
    if(n===1)return heading(T('不同期限均线上的个股占比','Shares of stocks above three moving averages'),date12(),
     graphics(dates,D.ma,[T('20 日','20 days'),T('60 日','60 days'),T('300 日','300 days')],{}),
-    T('站上 20 日均线的个股占比从 '+pct(D.ma[0].at(-2))+' 变为 '+pct(last(D.ma[0]))+'。站上 60 日和 300 日均线的占比分别为 '+pct(last(D.ma[1]))+' 和 '+pct(last(D.ma[2]))+'。','The share above the 20-day average moved from '+pct(D.ma[0].at(-2))+' to '+pct(last(D.ma[0]))+'. The 60-day and 300-day shares ended at '+pct(last(D.ma[1]))+' and '+pct(last(D.ma[2]))+'.'),avg);
+    '',avg);
    return heading(T('创 60 日新高与新低的个股占比','Shares at 60-day highs and lows'),date12(),
     graphics(dates,[D.high,D.low],[T('新高','Highs'),T('新低','Lows')],{}),
-    T('最近一个交易日，'+fmtN(D.highN)+' 只股票收于 60 日高点，'+fmtN(D.lowN)+' 只收于 60 日低点。两者占比相差 '+fp(Math.abs(last(D.high)-last(D.low)))+' 个百分点。',fmtN(D.highN)+' stocks closed at a 60-day high and '+fmtN(D.lowN)+' at a low, a gap of '+fp(Math.abs(last(D.high)-last(D.low)))+' percentage points.'),
+    '',
     T('沪深京 A 股。按每周最后一个交易日的复权收盘价统计。最近 60 条有效记录中并列的高点或低点也计入。本期有效样本为 '+fmtN(D.sample[1])+' 只。','Shanghai, Shenzhen and Beijing A-shares. Compare the adjusted weekly close to the last 60 valid closes, including tied extremes. The latest sample contains '+fmtN(D.sample[1])+' stocks.'));
  }
  function news(n){
@@ -476,7 +607,7 @@ function initLanguage(onChange = () => {}) {
       return T(L(topics[i])+'在'+L(sources[x])+'和'+L(sources[y])+'中的关注度分别处于第 '+fp(hi,1)+' 和第 '+fp(lo,1)+' 分位。',L(topics[i])+' ranked at percentile '+fp(hi,1)+' in '+L(sources[x])+' and '+fp(lo,1)+' in '+L(sources[y])+'.');
    };
    if(n===0)return heading(T('十个主题在四类信息中的关注度','Attention across ten topics and four sources'),week(),rankMap(),
-     narrative(0),ranks+' '+words);
+     narrative(split()?state.topic:0),ranks+' '+words);
    if(n===1){
      const a=D.topics[state.topic];
      const choose=sel('topic',topics.map(L),state.topic,T('研究主题','Topic'));
@@ -496,7 +627,6 @@ function initLanguage(onChange = () => {}) {
  }
  function profit(n){
    const scope=T('以 '+day(D.asof)+' 可见的财报为准。按申万一级行业划分，行业单季 ROE 用可比公司的单季净利润合计除以对应权益合计。','Use filings available by '+day(D.asof)+'. Divide aggregate quarterly earnings by the matching aggregate equity of comparable companies within each Shenwan sector.');
-   const total=last(D.qcount)[1],prior=D.qcount.at(-4)[1],broad=D.diffusion[1][1];
    if(n===0){
     const r=D.attr[state.sector],a=r[3],max=a.map(Math.abs).indexOf(Math.max(...a.map(Math.abs)));
     return heading(T('单季 ROE 同比变化的来源','What drove quarterly ROE changes?'),sep()+T(' · 贡献单位为百分点',' · Percentage points'),drivers(),
@@ -505,23 +635,23 @@ function initLanguage(onChange = () => {}) {
    }
    if(n===1)return heading(T('单季 ROE 同比上升的行业数','Sectors with rising quarterly ROE'),T('申万 31 个一级行业','31 Shenwan sectors'),
     graphics(D.qcount.map(a=>a[0].slice(2)),[D.qcount.map(a=>a[1])],[T('改善行业','Improved')],{type:'count',unit:T(' 个',''),top:Math.max(20,4*Math.ceil(Math.max(...D.qcount.map(v=>v[1]))/4)),prec:0}),
-    T(sep()+'有 '+total+' 个行业的单季 ROE 同比提高，去年同期为 '+prior+' 个。','Quarterly ROE improved year over year in '+total+' sectors in '+sep()+', compared with '+prior+' a year earlier.'),
+    '',
     scope+' '+T('按每年 4 月末、8 月末和 10 月末的观察日，分别取一季报、半年报和三季报中的单季值。横轴按报告期等距排列。','Observe Q1, Q2 and Q3 at the ends of April, August and October. The chart spaces successive observations equally.'));
-   return heading(T('行业盈利回升有多普遍？','How broad was the improvement in earnings?'),sep()+T(' · 31 个行业',' · 31 sectors'),combo(),
-    T('单季 ROE 同比上升的行业有 '+total+' 个，其中 '+broad+' 个行业的改善公司占比超过一半。','Quarterly ROE improved in '+total+' sectors. In '+broad+' of them, a majority of companies also improved.'),
+   return heading(T('行业盈利回升有多普遍？','How broad was the improvement in earnings?'),sep()+T(' · 31 个行业',' · 31 sectors'),'',
+    '',
     scope+' '+T('另对每家可比公司的单季 ROE 做同比比较，按家数计算改善占比。表内数字是同时满足两项条件的行业数。','Separately count the share of comparable companies with higher quarterly ROE than a year earlier. Cells show sector counts.'));
  }
  function riskPanel(n){
    const scope=T('沪深 A 股，按周末复权收盘价相对近 60 个交易日最高复权收盘价的跌幅统计。主样本要求 60 日都有有效成交。','For Shanghai and Shenzhen A-shares, measure the decline from the highest adjusted close in the last 60 trading days. The main sample requires trading on all 60 days.');
    const a=D.stocks[0],b=D.stocks[1],deep=D.thresholds[1],delta=last(D.broad)-last(deep);
-   const movement=D.thresholds.map((q,i)=>[diff(q),15+i*5]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];
+
    if(n===0)return heading(T('沪深个股回撤分布','Distribution of stock drawdowns'),T('距近 60 日收盘高点','Below the 60-day closing high'),
     graphics([T('不足 5%','Below 5%'),'5–10%','10–20%','≥20%'],D.bins,D.days.slice(-2).map(day),{type:'pair',top:Math.max(60,Math.ceil(Math.max(...D.bins.flat())/20)*20),colors:[grey,jade]}),
     T('最近一个交易日，'+fmtN(b[2])+' 只股票回撤至少 20%，占比从上一交易周的 '+pct(deep.at(-2))+' 变为 '+pct(last(deep))+'。',fmtN(b[2])+' stocks were at least 20% below their 60-day highs. Their share moved from '+pct(deep.at(-2))+' to '+pct(last(deep))+'.'),
     scope+' '+T('两期的样本数分别为 '+fmtN(a[1])+' 只和 '+fmtN(b[1])+' 只。回撤区间含下限，不含上限。','Samples contain '+fmtN(a[1])+' and '+fmtN(b[1])+' stocks. Each interval includes its lower bound and excludes its upper bound.'));
    if(n===1)return heading(T('不同回撤门槛下的个股占比','Shares of stocks past each drawdown threshold'),date12(),
     graphics(dates,D.thresholds,['≥15%','≥20%','≥25%']),
-    T('回撤至少 '+movement[1]+'% 的个股占比变动幅度最大，较上一交易周'+gapText(movement[0])+'。','The largest absolute shift was at the '+movement[1]+'% threshold. That share '+gapText(movement[0])+'.'),
+    '',
     scope+' '+T('三条曲线使用相同的样本。达到较高门槛的股票同时计入较低门槛。','All three lines use the same sample. Stocks beyond a higher threshold count toward lower thresholds as well.'));
    const max=Math.max(...D.broad.map((x,i)=>Math.abs(x-D.thresholds[1][i])));
    return heading(T('放宽交易天数要求后，结果变化多大？','How sensitive is the result to trading gaps?'),date12(),
@@ -565,7 +695,7 @@ function initLanguage(onChange = () => {}) {
    if(!graph||!box||!box.clientWidth)return;
    const {x,y,names,type='line',unit='%',prec=2,colors=[jade,rust,blue,purple]}=graph;
    const w=box.clientWidth,h=box.clientHeight,tight=w<450;
-   const lastId=x.length-1,pick=idx<0?lastId:idx;
+   const lastId=x.length-1,pick=idx<0?(graph.highlight??lastId):idx;
    const signedMode=type==='group'||type==='signed',dual=type==='pair',letters=type==='count',gap=type==='gap';
    let hi=graph.top||100,lo=0,inc=hi/4;
    if(gap&&Math.min(...y[0])<0){lo=-hi;inc=hi/2}
@@ -585,9 +715,10 @@ function initLanguage(onChange = () => {}) {
    const key=(i,c)=>'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">'+mark(i,7,7,4.5,c)+'</svg>';
    const legends=app.querySelector('.af-legend');
    legends.innerHTML=type==='group'?'<span>'+key(3,rust)+T('负收益','Negative')+'</span><span>'+key(3,jade)+T('正收益','Positive')+'</span><span>'+T('因子值从低到高','Lowest to highest signal')+'</span>':names.map((n,i)=>'<span>'+key(dual||type==='combo'&&i===0||gap||letters?3:i,colors[i])+n+(dual?'':' <b>'+fmt(y[i][pick])+'</b>')+'</span>').join('')+(dual?'':'<span class="af-inspect">'+x[pick]+'</span>');
+   if(graph.focus!=null)legends.children[graph.focus]?.classList.add('af-emphasis');
    const l=tight?34:43,r=tight?10:16,top=(dual||signedMode||letters)?25:15,base=h-29;
    const step=(w-r-l)/x.length,X=i=>l+step*(i+.5),Y=v=>top+(base-top)*(hi-v)/(hi-lo);
-   let svg='';
+   let svg=graph.highlight==null?'':'<rect x="'+(X(graph.highlight)-step*.49)+'" y="4" width="'+step*.98+'" height="'+(base-4)+'" fill="#e6f4f1" rx="5"/>';
    const txt=(a,b,v,anchor='middle',bold=false,color='var(--sub)')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+color+'" style="font-size:'+(tight?11:12)+'px;font-weight:'+(bold?600:400)+'">'+v+'</text>';
    const bar=(a,v,width,c,alpha=1)=>'<rect x="'+(a-width/2)+'" y="'+Math.min(Y(v),Y(0))+'" width="'+width+'" height="'+Math.abs(Y(0)-Y(v))+'" rx="'+Math.min(2,width/6)+'" fill="'+c+'" opacity="'+alpha+'"/>';
    const axis=v=>'<path d="M'+l+' '+Y(v)+' H'+(w-r)+'" stroke="'+(v===0?'var(--rule)':'var(--thin)')+'" stroke-width="'+(v===0?1.4:1)+'"/>';
@@ -598,12 +729,12 @@ function initLanguage(onChange = () => {}) {
      const a=X(i);
      let visible=dual||type==='group'||(i%canShow===0&&i!==lastId&&(lastId-i)*step>=tickWidth+13)||i===lastId;
      if(idx>=0&&!dual&&type!=='group'&&Math.abs(i-idx)*step<43)visible=i===idx;
-     if(visible)svg+=txt(Math.max(l+7,Math.min(w-18,a)),base+19,n,'middle',i===idx,i===idx?'var(--brand)':'var(--sub)');
+     if(visible)svg+=txt(Math.max(l+7,Math.min(w-18,a)),base+19,n,'middle',i===idx||i===graph.highlight,i===idx||i===graph.highlight?'var(--brand)':'var(--sub)');
      if(dual){
        const ww=Math.min(46,step*.32);
        for(const [j,row] of y.entries()){
          const xx=a+(j-.5)*ww*1.13;
-         svg+=bar(xx,row[i],ww,colors[j],j?1:.71);
+         svg+=bar(xx,row[i],ww,colors[j],(j?1:.71)*(i===graph.highlight?1:.62));
          if(step>131||j)svg+=txt(step>131?xx:a,Y(step>131?row[i]:Math.max(row[i],y[0][i]))-7,fp(row[i])+'%','middle',!!j,j?'var(--brand)':'var(--sub)');
        }
      }else if(type!=='line'){
@@ -623,11 +754,22 @@ function initLanguage(onChange = () => {}) {
        path+=(connected?'L':'M')+X(i)+' '+Y(v);
        connected=true;
      });
-     svg+='<path d="'+path+'" fill="none" stroke="'+colors[j]+'" stroke-width="'+(type==='combo'?2.6:2.2)+'" stroke-linejoin="round"/>';
+     const focus=graph.focus===j;
+     svg+='<g opacity="'+(graph.focus!=null && !focus ? .65 : 1)+'"><path d="'+path+'" fill="none" stroke="'+colors[j]+'" stroke-width="'+(focus?3:type==='combo'?2.6:2.2)+'" stroke-linejoin="round"/>';
      row.forEach((v,i)=>{if(v!=null)svg+=mark(j,X(i),Y(v),i===pick?4.6:3.3,colors[j])});
+     svg+='</g>';
    });
    const desc=x.map((n,i)=>n+' '+y.map((row,z)=>names[z]+' '+fmt(row[i])).join(' / ')).join('. ');
    box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+desc+'" viewBox="0 0 '+w+' '+h+'">'+svg+'</svg>';
+   if(graph.highlight!=null){
+     box.classList.add('af-choose');
+     box.onclick=e=>{
+       const point=Math.floor((e.clientX-box.getBoundingClientRect().left-l)/step);
+       if(point<0||point>lastId)return;
+       choose(dual?'risk':'period',point);
+       render();
+     };
+   }
    if(type!=='group'&&!dual){
       const see=e=>{
         const at=Math.max(0,Math.min(lastId,Math.floor((e.clientX-box.getBoundingClientRect().left-l)/step)));
@@ -638,16 +780,243 @@ function initLanguage(onChange = () => {}) {
       box.onpointerleave=e=>{if(e.pointerType!=='touch'&&idx!==-1)plot()};
    }
  }
+ // The two overview tables and the adjacent charts share the same selection.
+ const wide=window.matchMedia('(min-width:1000px)');
+ const split=()=>wide.matches && (state.idx===1||state.idx===4) && state.tabs[state.idx]===0;
+ const icons=[
+   '<path d="M5 5V2m0 15v4M12 7V3m0 11v4M19 10V6m0 12v4"/><rect x="3" y="5" width="4" height="12" rx="1"/><rect x="10" y="7" width="4" height="7" rx="1"/><rect x="17" y="10" width="4" height="8" rx="1"/>',
+   '<path d="M4 4h14v15a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2V4h1Zm14 4h4v11a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/>',
+   '<path d="M2 21h20M4 21V4l10-2v19m0-13h6v13M8 7h2m-2 4h2m-2 4h2m7-3h.2M17 16h.2"/>',
+   '<path d="M3 4v16h18M6 8l4 4 3-3 7 7m-5 0h5v-5"/>',
+   '<path d="M3 21h18M5 17v-5m7 5V4m7 13V8" stroke-width="3"/>'
+ ];
+ const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[i]+'</svg>';
+ const stat=(label,value,tone='')=>'<div><span>'+label+'</span><b class="'+tone+'">'+value+'</b></div>';
+ const tone=v=>v>0?'af-pos':v<0?'af-neg':'';
+ function companion(){
+   let pick,title,metrics,chart,action;
+   if(state.idx===4){
+     const f=D.factors[state.factor],g=f.groups,spread=last(f.history);
+     pick=sel('factor',factors.map(L),state.factor,T('因子','Factor'));
+     title=T('近 12 个月的高低组收益差','Monthly spreads over 12 months');
+     metrics=stat(T('低组 Q1','Low Q1'),sign(g[0])+'%',tone(g[0]))+
+       stat(T('高组 Q5','High Q5'),sign(g[4])+'%',tone(g[4]))+
+       stat(T('收益差（百分点）','Spread (pp)'),sign(spread),tone(spread));
+     chart=graphics(monthLabels,[f.history],['Q5 − Q1'],{type:'signed',unit:T(' 个百分点',' pp')});
+     action=T('五组收益','All groups');
+   }else{
+     const rows=D.topics[state.topic];
+     pick=sel('topic',topics.map(L),state.topic,T('研究主题','Topic'));
+     title=T('近 8 周的关注度分位','Attention percentiles over 8 weeks');
+     metrics=rows.map((r,j)=>stat(L(sources[j]),showRank(last(r)))).join('');
+     chart=graphics(newsDates,rows,sources.map(L),{unit:'',prec:1});
+     action=T('关注走势','Trends');
+   }
+   return '<section class="af-card af-detail"><div class="af-row af-detail-head">'+pick+
+    btn('detail',action+' <span aria-hidden="true">›</span>','af-jump')+'</div>'+
+    '<div class="af-stats">'+metrics+'</div><h3>'+title+'</h3>'+chart+'</section>';
+ }
+ // All calculations below use the same published aggregates. No additional feeds.
+ const scopes={
+   breadth:[0,1,1,1,2,2,2],
+   risk:[0,0,0,0,1,1,1,2,2]
+ };
+ const defIndex={breadth:[0,2,4],risk:[3,5,8]};
+ function choose(field,index){
+    state[field]=index;
+    if(scopes[field])state.tabs[state.idx]=scopes[field][index];
+ }
+ const avgOf=a=>a.reduce((n,v)=>n+v,0)/a.length;
+ const signedText=x=>'<span class="'+tone(x)+'">'+sign(x)+'</span>';
+ const seriesRange=(s,inPoints=false)=>{
+   const f=v=>inPoints?fp(v):pct(v);
+   return stat(T('12 周最低','12W low'),f(Math.min(...s)))+
+          stat(T('12 周均值','12W mean'),f(avgOf(s)))+
+          stat(T('12 周最高','12W high'),f(Math.max(...s)));
+ };
+ const spark=s=>{
+   const hi=Math.max(...s),lo=Math.min(...s);
+   const pts=s.map((v,i)=>[3+i*64/(s.length-1),hi===lo?12:21-(v-lo)*18/(hi-lo)]);
+   const end=last(pts);
+   return '<svg class="af-spark" viewBox="0 0 70 24" aria-hidden="true"><polyline points="'+pts.map(a=>a.join(',')).join(' ')+'"/><circle cx="'+end[0]+'" cy="'+end[1]+'" r="2.1"/></svg>';
+ };
+ function buildList(field,names,head,rows,groups={}){
+   const id=state[field];
+   const body=rows.map((cells,j)=>{
+     const group=groups[j]?'<tr class="af-grouprow"><th colspan="'+head.length+'" scope="rowgroup">'+groups[j]+'</th></tr>':'';
+     const link=btn('select-'+field+'-'+j,names[j]+'<span aria-hidden="true">›</span>','',active(id===j));
+     return group+'<tr class="af-tr"><th scope="row">'+link+'</th>'+cells.map(c=>td(c)).join('')+'</tr>';
+   }).join('');
+   return table(head,body,'af-linked af-list-'+field);
+ }
+ function boardPair(field,names,title,left,leftNote,stats,rightTitle,figure,detailNote=''){
+   const control=sel(field,names,state[field],title);
+   const main='<div class="af-list-head"><h3>'+title+'</h3></div>'+left+'<p class="af-hint">'+leftNote+'</p>';
+   const pane='<section class="af-card af-detail af-linked-detail"><div class="af-detail-head">'+control+'</div>'+
+      '<div class="af-stats">'+stats+'</div><h3 aria-live="polite">'+rightTitle+'</h3>'+figure+
+      (detailNote?'<p class="af-hint">'+detailNote+'</p>':'')+'</section>';
+   if(wide.matches)return '<div class="af-pair af-linked-pair"><section class="af-card af-list">'+main+'</section>'+pane+'</div>';
+   return pane+'<details class="af-card af-mobile-list"><summary>'+title+'</summary>'+left+'<p class="af-hint">'+leftNote+'</p></details>';
+ }
+ const weekHeader=name=>[name,T('上周','Prior'),T('本周','Latest'),T('变动','Change')];
+ const weekRow=(s,inPoints=false)=>{
+    const f=inPoints?fp:pct;
+    return [f(s.at(-2)),f(last(s)),signedText(diff(s))];
+ };
+ const weekNote=()=>T('变动以百分点计。','Changes in percentage points.');
+ function breadthPair(k,o){
+   const j=state.breadth;
+   const names=[T('周上涨个股占比','Weekly gainers'),...['20','60','300'].map(n=>T('站上 '+n+' 日均线','Above '+n+'-day MA')),
+     T('60 日新高','60-day highs'),T('60 日新低','60-day lows'),T('新高减新低','Highs minus lows')];
+   const lines=[D.up,...D.ma,D.high,D.low,D.high.map((v,i)=>v-D.low[i])];
+   const s=lines[j],net=j===6;
+   const list=buildList('breadth',names,[...weekHeader(T('指标','Indicator')),T('12 周','12W')],
+    lines.map((a,i)=>[...weekRow(a,i===6),spark(a)]));
+   if(net){
+      o.h=T('新高与新低占比之差（百分点）','Highs minus lows (pp)');
+      o.period+=T(' · 单位为百分点',' · Percentage points');
+      o.v=graphics(dates,[s],[T('占比差','Spread')],{type:'signed',unit:pp()});
+   }else{
+      graph.focus=[0,0,1,2,0,1][j];
+   }
+   const high=s.indexOf(Math.max(...s)),low=s.indexOf(Math.min(...s));
+   const range=T('近 12 个交易周，最高值出现在 '+day(D.days[high])+'，最低值出现在 '+day(D.days[low])+'。',
+     'The 12-week high was on '+day(D.days[high])+' and the low on '+day(D.days[low])+'.');
+   const phrase=[
+     T('本周上涨个股占比','The share of gainers'),
+     ...[20,60,300].map(n=>T('站上 '+n+' 日均线的个股占比','The share above the '+n+'-day moving average')),
+     T('创 60 日新高的个股占比','The share at 60-day highs'),
+     T('创 60 日新低的个股占比','The share at 60-day lows'),
+     T('新高与新低的个股占比之差','The high-minus-low spread')
+   ][j];
+   const end=net?sign(last(s))+pp():pct(last(s));
+   o.caption=T(phrase+'为 '+end+'，较上周'+gapText(diff(s))+'。',
+     phrase+' '+gapText(diff(s))+' this week and ended at '+end+'.');
+   if(k===0)o.caption+=T(' 站上 60 日均线的个股占比'+gapText(diff(D.ma[1]))+'。',
+     ' The share above the 60-day average '+gapText(diff(D.ma[1]))+'.');
+   if(k===1){
+     const delta=last(s)-avgOf(s);
+     o.caption+=T(' 与近 12 周均值相差 '+fp(Math.abs(delta))+' 个百分点。',' The absolute gap to the 12-week mean was '+fp(Math.abs(delta))+' percentage points.');
+   }
+   if(k===2)o.caption+=T(' 本期 '+fmtN(D.highN)+' 只创新高，'+fmtN(D.lowN)+' 只创新低。',' There were '+fmtN(D.highN)+' highs and '+fmtN(D.lowN)+' lows.');
+   o.method+=T(' 新高减新低按两项占比相减，以百分点计。区间均值按 12 个交易周等权计算，缩略线各自缩放。',' Subtract the share at lows from the share at highs in percentage points. The mean gives each trading week equal weight. Sparklines use independent scales.');
+   const note=T('周变动及“新高减新低”均以百分点计。','Weekly changes and the highs-minus-lows spread are in percentage points.');
+   return boardPair('breadth',names,T('广度指标对照','Breadth indicators'),list,note,seriesRange(s,net),o.h,o.v,range);
+ }
+ function riskPair(k,o){
+   const j=state.risk;
+   const bins=[T('不足 5%','Below 5%'),'5% – 10%','10% – 20%','≥ 20%'];
+   const limits=['≥ 15%','≥ 20%','≥ 25%'];
+   const names=[...bins.map(t=>T('区间 · ','Band · ')+t),...limits.map(t=>T('门槛 · ','Threshold · ')+t),
+       T('主样本与宽口径','Main vs. relaxed'),T('宽口径减主样本','Relaxed minus main')];
+   const gapSeries=D.broad.map((v,i)=>v-D.thresholds[1][i]);
+   const lines=[...bins.map((_,i)=>D.bins.map(a=>a[i])),...D.thresholds,D.broad,gapSeries];
+   const list=buildList('risk',[...bins,...limits,T('宽口径 ≥ 20%','Relaxed ≥ 20%'),T('口径差（百分点）','Gap (pp)')],
+     weekHeader(T('回撤','Drawdown')),lines.map((a,i)=>weekRow(a,i===8)),
+     {0:T('回撤区间 · 互不重叠','Bands · mutually exclusive'),4:T('累计门槛 · 不可加总','Thresholds · overlap'),7:T('样本检验 · 回撤至少 20%','Sample check · drawdown ≥ 20%')});
+   const s=lines[j],main=D.thresholds[1];
+   let stats,note;
+   if(k===0){
+     graph.highlight=j;
+     stats=stat(T('上周占比','Prior'),pct(s[0]))+stat(T('本周占比','Latest'),pct(s[1]))+
+       stat(T('变动（百分点）','Change (pp)'),sign(diff(s)));
+     note=T('主样本由 '+fmtN(D.stocks[0][1])+' 只变为 '+fmtN(D.stocks[1][1])+' 只。区间含下限、不含上限。',
+       'Main sample size changed from '+fmtN(D.stocks[0][1])+' to '+fmtN(D.stocks[1][1])+'. Bands include the lower bound only.');
+     if(j!==3)o.caption=T('回撤'+bins[j]+' 的个股占比从 '+pct(s[0])+' 变为 '+pct(s[1])+'，较上周'+gapText(diff(s))+'。',
+       'The share in the '+bins[j].toLowerCase()+' band '+gapText(diff(s))+', from '+pct(s[0])+' to '+pct(s[1])+'.');
+   }else if(k===1){
+     graph.focus=j-4;
+     stats=seriesRange(s);
+     note=T('每条线均基于主样本。回撤至少 25% 的个股也计入 15% 和 20% 两档。','All lines use the main sample. Stocks down at least 25% also count toward the 15% and 20% thresholds.');
+     o.caption=T('回撤至少 '+(15+(j-4)*5)+'% 的个股占 '+pct(last(s))+'，较上周'+gapText(diff(s))+'。',
+       'The share down at least '+(15+(j-4)*5)+'% '+gapText(diff(s))+' to '+pct(last(s))+'.');
+   }else{
+     if(j===7){
+        o.h=T('两种样本下的深跌个股占比','Drawdowns of 20% or more by sample');
+        o.v=graphics(dates,[main,D.broad],[T('主样本','Main'),T('宽口径','Relaxed')]);
+     }
+     stats=stat(T('主样本','Main'),pct(last(main)))+stat(T('宽口径','Relaxed'),pct(last(D.broad)))+
+       stat(T('口径差（百分点）','Gap (pp)'),sign(last(gapSeries)));
+     note=T('近 12 个交易周，两种口径的最大绝对差为 ','Largest absolute gap over 12 trading weeks was ')+fp(Math.max(...gapSeries.map(Math.abs)))+pp()+T('。','.');
+   }
+   o.method+=T(' 对照表按两个相邻交易周的最后一个交易日比较。宽口径要求最近 60 日中至少有 50 日有效成交。',' Compare the last trading days of successive trading weeks. The relaxed sample requires at least 50 valid sessions out of 60.');
+   return boardPair('risk',names,T('回撤区间与门槛','Drawdown bands and thresholds'),list,weekNote(),stats,o.h,o.v,note);
+ }
+ function sectorPair(o){
+   const rows=D.attr,j=state.sector,r=rows[j],parts=r[3];
+   const names=rows.map((x,i)=>T(x[0],sectorNames[i]));
+   const scale=Math.max(...rows.map(v=>Math.abs(v[2])),.00001);
+   const ranks=buildList('sector',names,[T('行业','Sector'),T('公司数','Firms'),T('同比变化','YoY change'),T('百分点','pp')],
+       rows.map(x=>[fmtN(x[1]),span(x[2]*49/scale,50),signedText(x[2])]),
+       {0:T('同比变化前三','Three largest changes'),3:T('同比变化后三','Three smallest changes')});
+   const pos=parts.reduce((n,v)=>n+Math.max(0,v),0),neg=parts.reduce((n,v)=>n+Math.min(0,v),0);
+   const stats=stat(T('ROE 同比变化','ROE change'),sign(r[2]),tone(r[2]))+
+      stat(T('正向贡献','Positive'),sign(pos),tone(pos))+stat(T('负向贡献','Negative'),sign(neg),tone(neg));
+   const note=T('按 '+D.eligible+' 个可拆解的非金融行业排序。公司数为两期均可拆解的样本量。','Ranked across '+D.eligible+' nonfinancial sectors. Firms must have comparable data in both periods.');
+   const rightNote=T('样本含 '+fmtN(r[1])+' 家公司。各项按未舍入值加总，合计与分项显示值可能有尾差。',
+     'Based on '+fmtN(r[1])+' companies. Totals use unrounded values and may differ from the sum of displayed components.');
+   return boardPair('sector',names,T('行业 ROE 对照','Sector ROE comparison'),ranks,note,stats,T('六项贡献拆解','Six contributions to ROE change'),o.v,rightNote);
+ }
+ function periodPair(o){
+   const rows=D.qcount,names=rows.map(x=>x[0]),j=state.period;
+   const prior=key=>rows.find(a=>a[0]===(Number(key.slice(0,4))-1)+key.slice(4))?.[1];
+   const [q,n]=rows[j],prev=prior(q);
+   const change=(key,value)=>prior(key)==null?'—':(value>prior(key)?'+':'')+(value-prior(key));
+   const list=buildList('period',names,[T('报告期','Period'),T('改善行业','Improved'),T('占比','Share'),T('同比增减','YoY (no.)')],
+     rows.map(([key,v])=>[v,pct(v*100/31),change(key,v)]));
+   const stats=stat(T('改善行业','Improved'),n+' / 31')+stat(T('占比','Share'),pct(n*100/31))+stat(T('上年同期','Year earlier'),prev??'—');
+   graph.highlight=j;
+   o.caption=T(q+' 有 '+n+' 个行业单季 ROE 同比提高，占全部行业的 '+pct(n*100/31)+'。',n+' sectors showed higher quarterly ROE in '+q+' than a year earlier, or '+pct(n*100/31)+' of all sectors.')+
+      (prev==null?T(' 上年同期不在展示窗口内。',' The prior-year observation falls outside the displayed window.'):
+       T(' 上年同期有 '+prev+' 个行业改善。',' A year earlier, '+prev+' sectors improved.'));
+   const note=T('同比增减为改善行业数与上年同期之差。横线表示上年同期不在展示范围内。',
+     'YoY is the change in the number of improving sectors. A dash means the prior-year period is outside the displayed window.');
+   return boardPair('period',names,T('近九期盈利改善行业数','Improving sectors by quarter'),list,note,stats,o.h,o.v,
+     T('每年展示一季报、半年报和三季报，按报告期等距排列。','Each year shows Q1, Q2 and Q3 at equal intervals.'));
+ }
+ function diffusionPair(o){
+   const d=D.diffusion,j=state.cell;
+   const directions=[T('ROE 上升','ROE up'),T('ROE 未上升','ROE flat or down')];
+   const breadth=[T('改善过半','Majority improved'),T('改善未过半','Half or fewer improved')];
+   const names=directions.flatMap(t=>breadth.map(b=>t+' · '+b));
+   const totals=[d[1][1],d[1][0],d[0][1],d[0][0]];
+   const list=buildList('cell',names,[T('行业与公司','Sector and company ROE'),T('行业数','Sectors'),T('占比','Share')],
+      totals.map(n=>[n,pct(n*100/31)]));
+   const n=totals[j],dir=Math.floor(j/2),row=totals[dir*2]+totals[dir*2+1];
+   const totalImproved=d[1][1]+d[1][0],majority=d[1][1]+d[0][1];
+   const stats=stat(T('所选行业数','Selected'),n)+stat(T('占全部行业','Of all sectors'),pct(n*100/31))+
+     stat(T('占同一行','Of row'),row?pct(n*100/row):'—');
+   const cell=id=>btn('select-cell-'+id,totals[id],'af-cell',active(id===j)+' aria-label="'+names[id]+' '+totals[id]+'"');
+   const matrix='<div class="af-grid-two"><span>'+T('行业数','Sectors')+'</span><span>'+breadth[0]+'</span><span>'+breadth[1]+'</span>'+
+     directions.map((v,i)=>'<span>'+v+'</span>'+cell(i*2)+cell(i*2+1)).join('')+'</div>';
+   o.caption=T('31 个行业中，'+totalImproved+' 个行业的单季 ROE 同比上升，'+majority+' 个行业有过半公司改善。两者同时满足的有 '+d[1][1]+' 个。',
+     'Of 31 sectors, '+totalImproved+' saw aggregate ROE rise, '+majority+' had a majority of firms improve, and '+d[1][1]+' met both conditions.');
+   const note=T('行业看汇总 ROE，公司看可比企业中单季 ROE 同比上升的家数占比。','Compare aggregate sector ROE with the share of comparable firms whose quarterly ROE rose year over year.');
+   const detail=T('在'+directions[dir]+'的 '+row+' 个行业中，'+n+' 个行业的改善公司占比'+(j%2?'未超过':'超过')+'一半。',
+     'Among '+row+' sectors with '+(dir?'flat or lower':'higher')+' ROE, '+n+' had '+(j%2?'half or fewer':'more than half')+' of firms improve.');
+   return boardPair('cell',names,T('盈利改善的覆盖面','Breadth of improvement'),list,note,stats,o.h,matrix,detail);
+ }
+ function explore(i,k,o){
+   if(i===0)return breadthPair(k,o);
+   if(i===2)return [sectorPair,periodPair,diffusionPair][k](o);
+   if(i===3)return riskPair(k,o);
+   return '';
+ }
  function body(){
     const i=state.idx,k=state.tabs[i];
+    const field=i===0?'breadth':i===3?'risk':null;
+    if(field&&scopes[field][state[field]]!==k)state[field]=defIndex[field][k];
     const obj=[breadth,news,profit,riskPanel,factorPanel][i](k);
+    const paired=explore(i,k,obj);
     const num=sections.reduce((sum,s)=>sum+s.length,0),now=sections.slice(0,i).reduce((sum,s)=>sum+s.length,0)+k+1;
-    const main='<div class="af-tabs" role="group" aria-label="'+T('研究模块','Research areas')+'">'+titles.map((n,j)=>btn('tab'+j,L(n),'',active(i===j))).join('')+'</div>';
-    const sub='<div class="af-subnav" role="group" aria-label="'+L(titles[i])+'">'+sections[i].map((n,j)=>btn('sub'+j,'<span>'+L(n)+'</span>','',active(k===j))).join('')+'</div>';
-    return main+sub+
-    '<section class="af-card"><div class="af-row af-fig-top"><h2 aria-live="polite">'+obj.h+'</h2><div class="af-period">'+obj.period+'</div></div>'+obj.v+
-    ('<div class="af-read"><strong>'+T(['本周观察','本周观察','行业观察','风险观察','因子观察'][i],'Takeaway')+'</strong><span>'+obj.caption+'</span></div>')+'</section>'+
-    '<div class="af-row af-bottom">'+btn('method',T('样本与方法','Sample & method')+' <span class="af-sign">'+(state.method?'−':'+')+'</span>','','aria-controls="af-method" aria-expanded="'+state.method+'"')+
+    const main='<div class="af-tabs" role="group" aria-label="'+T('研究模块','Research areas')+'"><span class="af-navtitle">'+T('切换模块','Module')+'</span>'+titles.map((n,j)=>btn('tab'+j,icon(j)+'<span>'+L(n)+'</span>','',active(i===j))).join('')+'</div>';
+    const sub='<div class="af-subnav" role="group" aria-label="'+L(titles[i])+'"><span class="af-navtitle">'+T('切换页面','View')+'</span>'+sections[i].map((n,j)=>btn('sub'+j,'<span>'+L(n)+'</span>','',active(k===j))).join('')+'</div>';
+    const context='<div class="af-row af-context"><div><h2>'+L(titles[i])+'</h2><span class="af-badge">'+T('研究图表选摘','Selected Research Charts')+'</span></div><div class="af-period">'+obj.period+'</div></div>';
+    const panel='<section class="af-card"><h3 aria-live="polite">'+obj.h+'</h3>'+obj.v+'</section>';
+    const figures=paired||(split()?'<div class="af-pair">'+panel+companion()+'</div>':panel);
+    return main+sub+context+figures+
+    '<div class="af-read"><strong>'+T(['本周观察','本周观察','行业观察','风险观察','因子观察'][i],'Takeaway')+'</strong><span>'+obj.caption+'</span></div>'+
+    '<div class="af-row af-bottom">'+btn('method',T('样本与方法','Sample & method')+' <span class="af-sign">'+(state.method?'−':'+')+'</span>','af-method-btn','aria-controls="af-method" aria-expanded="'+state.method+'"')+
     '<div class="af-arrows">'+btn('prev','←','','aria-label="'+T('上一张','Previous chart')+'"')+'<span>'+String(now).padStart(2,'0')+' / '+num+'</span>'+btn('next','→','','aria-label="'+T('下一张','Next chart')+'"')+'</div></div><div id="af-method" class="af-note" '+(state.method?'':'hidden')+'>'+obj.method+'</div>';
  }
  function render(){
@@ -656,7 +1025,7 @@ function initLanguage(onChange = () => {}) {
    plot();
  }
  app.addEventListener('click',e=>{
-   const trigger=e.target.closest('[data-cmd]');
+   const trigger=e.target.closest('[data-cmd]')||e.target.closest('tr.af-tr')?.querySelector('button[data-cmd]');
    if(!trigger)return;
    const cmd=trigger.dataset.cmd;
    let target='[data-cmd="'+cmd+'"]';
@@ -664,14 +1033,23 @@ function initLanguage(onChange = () => {}) {
    else {
      state.method=false;
      const i=state.idx;
+     if(cmd.startsWith('select-')){
+       const [,field,option]=cmd.split('-');
+       choose(field,Number(option));
+       if(!wide.matches)target='.af-pick';
+       else if(trigger.classList.contains('af-cell'))target='.af-cell'+target;
+     }
      if(cmd.startsWith('tab'))state.idx=Number(cmd.slice(3));
      if(cmd.startsWith('sub'))state.tabs[i]=Number(cmd.slice(3));
      if(cmd.startsWith('factor')||cmd.startsWith('topic')){
         const field=cmd.startsWith('factor')?'factor':'topic';
         state[field]=Number(cmd.slice(field.length));
-        state.tabs[i]=1;
-        target='.af-pick';
+        if(!split()){
+          state.tabs[i]=1;
+          target='.af-pick';
+        }
      }
+     if(cmd==='detail'){state.tabs[i]=1;target='.af-pick'}
      if(cmd==='prev'||cmd==='next'){
         const at=state.tabs[i]+(cmd==='prev'?-1:1);
         if(at<0){state.idx=(i+4)%5;state.tabs[state.idx]=sections[state.idx].length-1}
@@ -680,15 +1058,28 @@ function initLanguage(onChange = () => {}) {
      }
    }
    render();
+   if(target==='.af-pick'&&app.querySelector('.af-context').getBoundingClientRect().top<0){
+      app.querySelector('.af-context').scrollIntoView({block:'start'});
+   }
    if(e.detail===0)app.querySelector(target)?.focus({preventScroll:true});
  });
  app.addEventListener('change',e=>{
    if(!e.target.matches('.af-pick'))return;
-   state[e.target.dataset.field]=Number(e.target.value);
+   choose(e.target.dataset.field,Number(e.target.value));
    render();
    app.querySelector('.af-pick')?.focus({preventScroll:true});
  });
  initLanguage(lang=>{state.en=lang==='en';render()});
+ wide.addEventListener('change',render);
+ app.addEventListener('keydown',e=>{
+   const bar=e.target.closest('.af-tabs,.af-subnav');
+   if(!bar||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const items=[...bar.querySelectorAll('button')];
+   const p=items.indexOf(e.target);
+   const dest=e.key==='Home'?0:e.key==='End'?items.length-1:(p+items.length+(e.key==='ArrowRight'?1:-1))%items.length;
+   items[dest].click();
+ });
  let lastWidth=0;
  if('ResizeObserver' in window){
     new ResizeObserver(()=>{if(app.clientWidth!==lastWidth){lastWidth=app.clientWidth;plot()}}).observe(app);
